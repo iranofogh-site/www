@@ -1,0 +1,18 @@
+node_modules
+.next
+.git
+.gitignore
+*.md
+.env
+.env.local
+.env.example
+.DS_Store
+*.log
+coverage
+__tests__
+tests
+node_modules
+.next
+copilot-worktrees
+*.zip
+ChatGPT Image*

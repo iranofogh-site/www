@@ -1,0 +1,15 @@
+{
+  "SiteHeader": {
+    "logo": "Iran Ofogh",
+    "slogan": "Specialized projector and security camera store"
+  },
+  "SiteFooter": {
+    "rights": "All rights reserved"
+  },
+  "navigation": {
+    "home": "Home",
+    "products": "Products",
+    "cart": "Cart",
+    "contact": "Contact"
+  }
+}

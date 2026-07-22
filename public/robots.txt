@@ -1,0 +1,55 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /user/
+Disallow: /cart
+Disallow: /api/
+Disallow: /_next/
+Disallow: /en/
+Disallow: /*?*utm_
+
+# Sitemap
+Sitemap: https://iranofogh.site/sitemap.xml
+
+# Allow Google search
+User-agent: Googlebot
+Allow: /
+
+# Allow Google images
+User-agent: Googlebot-Image
+Allow: /
+
+# Allow Google video
+User-agent: Googlebot-Video
+Allow: /
+
+# Disallow Google generative training while keeping search index
+User-agent: Google-Extended
+Disallow: /
+
+# Limit other common AI/bot crawlers
+User-agent: CCBot
+Disallow: /
+User-agent: ChatGPT-User
+Disallow: /
+User-agent: Claude-Web
+Disallow: /
+User-agent: anthropic-ai
+Disallow: /
+User-agent: cohere-ai
+Disallow: /
+User-agent: cohere-training-crawler
+Disallow: /
+User-agent: cohere-search-crawler
+Allow: /
+User-agent: DuckAssist
+Disallow: /
+User-agent: PerplexityBot
+Disallow: /
+User-agent: Sidetrade
+Disallow: /
+User-agent: GoogleCloudExtension
+Disallow: /
+
+# Host
+Host: https://iranofogh.site

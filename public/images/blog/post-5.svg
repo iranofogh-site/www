@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="ایران افق">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <g opacity="0.16" fill="none" stroke="#ffffff" stroke-width="2">
+    <rect x="800" y="90" width="240" height="160" rx="12"/>
+    <rect x="840" y="130" width="160" height="80" rx="6"/>
+    <circle cx="220" cy="500" r="200"/>
+  </g>
+  <text x="80" y="300" font-family="Tahoma, sans-serif" font-size="62" font-weight="bold" fill="#ffffff">قطعات کامپیوتر</text>
+  <rect x="80" y="340" width="300" height="16" rx="8" fill="#ffffff" opacity="0.8"/>
+</svg>

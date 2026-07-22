@@ -1,0 +1,44 @@
+{
+  "users": [
+    {
+      "id": "35e89468-fb09-4a8c-8c70-4e7dcee93702",
+      "name": "موبایل",
+      "email": "",
+      "phone": "989123456789",
+      "passwordHash": "$2b$10$xtV0MTuE1GjlOiQttdiGPuZWS2q2SseQArt0aj19Xb0jvHHin9yPO",
+      "role": "user",
+      "banned": false,
+      "points": 0,
+      "referralCode": "REF456789",
+      "createdAt": "07/10/2026 03:50:57",
+      "updatedAt": "07/10/2026 03:50:57"
+    },
+    {
+      "id": "dc2145f2-8d30-40f3-a0c7-f6688f9006af",
+      "name": "",
+      "email": "",
+      "phone": "989108539953",
+      "passwordHash": "$2b$10$hK4blseBoOE2qOjS8zPscu4ftdNUcfPifPbv5GjsfAl968E4S/lmK",
+      "role": "user",
+      "banned": false,
+      "points": 0,
+      "referralCode": "REF539953",
+      "createdAt": "07/10/2026 05:15:07",
+      "updatedAt": "07/10/2026 05:15:07"
+    },
+    {
+      "id": "aa713d0c-d801-496e-abd1-55e6f8ca7684",
+      "name": "علی",
+      "email": "ideaaiir@gmail.com",
+      "phone": "",
+      "passwordHash": "$2b$10$EKGsSJKS0wh.hoz1Gea54.ld8Ia4WP3HJJWjj1VN1IJCKgqihJ0eG",
+      "role": "user",
+      "banned": false,
+      "points": 0,
+      "referralCode": "REF417599",
+      "createdAt": "07/12/2026 22:53:38",
+      "updatedAt": "2026-07-18T06:20:20.575Z",
+      "avatar": "/images/upt/avatar-7.jpg"
+    }
+  ]
+}

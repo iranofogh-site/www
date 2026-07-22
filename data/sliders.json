@@ -1,0 +1,24 @@
+[
+  {
+    "active": false,
+    "title": "اسلاید اصلی",
+    "imageUrl": "/images/sliders/slide-1.jpg",
+    "id": "566a30a0dfe8424cb5f5c1ec67d4e4f6",
+    "link": "/products",
+    "createdAt": "2026-07-14T23:01:11.5265761Z",
+    "btnText": "مشاهده محصولات",
+    "subtitle": "محصولات جدید",
+    "order": 0
+  },
+  {
+    "active": false,
+    "title": "تخفیف‌های ویژه",
+    "imageUrl": "/images/sliders/slide-2.jpg",
+    "id": "2ad20dd7c5b14817aaa0113632f578bc",
+    "link": "/discounts",
+    "createdAt": "2026-07-14T23:01:11.5317547Z",
+    "btnText": "تخفیف‌ها",
+    "subtitle": "خرید با بهترین قیمت",
+    "order": 1
+  }
+]

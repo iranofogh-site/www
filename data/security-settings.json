@@ -1,0 +1,15 @@
+{
+  "twoFactorEnabled": false,
+  "maxLoginAttempts": 5,
+  "lockoutDuration": 15,
+  "sessionTimeout": 60,
+  "sslEnabled": true,
+  "captchaEnabled": false,
+  "captchaSiteKey": "",
+  "captchaSecretKey": "",
+  "firewallEnabled": false,
+  "adminPath": "admin",
+  "loginNotification": true,
+  "autoLogoutInactive": true,
+  "updatedAt": ""
+}

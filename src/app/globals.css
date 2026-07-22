@@ -1,0 +1,1455 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+.fx-misc-divider {
+ position: relative;
+ width: 100%;
+ height: 24px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ }
+ .fx-misc-divider::before,
+ .fx-misc-divider::after {
+ content: "";
+ flex: 1;
+ height: 1px;
+ background: linear-gradient(90deg, transparent, #8b5cf6, transparent);
+ background-size: 200% 100%;
+ animation: fx-divider-shimmer 2.5s linear infinite;
+ }
+ .fx-misc-divider::after { animation-direction: reverse; }
+ .fx-misc-divider span {
+ padding: 0 12px;
+ color: #8b5cf6;
+ font-size: 22px;
+ font-weight: 700;
+ filter: drop-shadow(0 0 6px rgba(139,92,246,0.5));
+ }
+
+.fx-border-gradient {
+ position: relative;
+ border: 3px solid transparent;
+ border-radius: 24px;
+ animation: fx-border-hue 6s linear infinite;
+}
+.fx-border-gradient::before {
+ content: "";
+ position: absolute;
+ inset: -3px;
+ border-radius: 24px;
+ padding: 3px;
+ background: linear-gradient(120deg, #8b5cf6, #ec4899, #f59e0b, #22d3ee);
+ -webkit-mask:
+ linear-gradient(#fff 0 0) content-box,
+ linear-gradient(#fff 0 0);
+ -webkit-mask-composite: xor;
+ mask-composite: exclude;
+ pointer-events: none;
+}
+@keyframes fx-border-hue {
+ to { filter: hue-rotate(360deg); }
+ }
+
+.fx-hover-stack {
+ position: relative;
+}
+.fx-hover-stack-layer {
+ position: absolute;
+ inset: 0;
+ border-radius: 1.5rem;
+ transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.fx-hover-stack-back {
+ background: #6366f1;
+ transform: translate(8px, 8px);
+ z-index: 1;
+}
+.fx-hover-stack-mid {
+ background: #8b5cf6;
+ transform: translate(4px, 4px);
+ z-index: 2;
+}
+.fx-hover-stack-front {
+ position: relative;
+ z-index: 3;
+}
+.fx-hover-stack:hover .fx-hover-stack-back {
+ transform: translate(20px, 20px) rotate(-4deg);
+}
+.fx-hover-stack:hover .fx-hover-stack-mid {
+ transform: translate(10px, 10px) rotate(-2deg);
+}
+
+.fx-loader-hexagon {
+ display: inline-flex;
+ gap: 8px;
+}
+.fx-loader-hexagon span {
+ width: 16px;
+ height: 18px;
+ background: linear-gradient(180deg, #10b981, #06b6d4);
+ clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+ animation: fx-hex-pulse 1.4s ease-in-out infinite;
+}
+.fx-loader-hexagon span:nth-child(2) { animation-delay: 0.15s; background: linear-gradient(180deg, #06b6d4, #8b5cf6); }
+.fx-loader-hexagon span:nth-child(3) { animation-delay: 0.3s; background: linear-gradient(180deg, #8b5cf6, #ec4899); }
+.fx-loader-hexagon span:nth-child(4) { animation-delay: 0.45s; background: linear-gradient(180deg, #ec4899, #f59e0b); }
+.fx-loader-hexagon span:nth-child(5) { animation-delay: 0.6s; background: linear-gradient(180deg, #f59e0b, #10b981); }
+.fx-loader-hexagon span:nth-child(6) { animation-delay: 0.75s; }
+@keyframes fx-hex-pulse {
+0%, 100% { transform: scale(0.7); opacity: 0.4; }
+50% { transform: scale(1.1); opacity: 1; }
+}
+
+/* Shine sweep on the red flash-sale box */
+.fx-shine-red {
+position: relative;
+overflow: hidden;
+}
+.fx-shine-red::after {
+content: "";
+position: absolute;
+top: 0;
+left: -150%;
+width: 80%;
+height: 100%;
+background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+transform: skewX(-25deg);
+transition: left 0.7s ease;
+z-index: 2;
+pointer-events: none;
+}
+.fx-shine-red:hover::after { left: 150%; }
+
+/* Shine sweep on the blue new-arrivals box */
+.fx-shine-blue {
+position: relative;
+overflow: hidden;
+}
+.fx-shine-blue::after {
+content: "";
+position: absolute;
+top: 0;
+left: -150%;
+width: 80%;
+height: 100%;
+background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+transform: skewX(-25deg);
+transition: left 0.7s ease;
+z-index: 2;
+pointer-events: none;
+}
+.fx-shine-blue:hover::after { left: 150%; }
+
+/* Original user-provided shine card (white sweep only, no fixed size) */
+.fx-hover-shine-card,
+.fx-hover-shine-card *,
+.fx-hover-shine-card *::before,
+.fx-hover-shine-card *::after {
+  pointer-events: none;
+}
+.fx-hover-shine-card button,
+.fx-hover-shine-card a,
+.fx-hover-shine-card [role="button"] {
+  pointer-events: auto;
+}
+.fx-hover-shine-card {
+position: relative;
+overflow: hidden;
+}
+.fx-hover-shine-card::before {
+content: "";
+position: absolute;
+top: 0;
+left: -150%;
+width: 80%;
+height: 100%;
+background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+transform: skewX(-25deg);
+transition: left 0.7s ease;
+z-index: 1;
+pointer-events: none;
+}
+.fx-hover-shine-card:hover::before { left: 150%; }
+
+ @keyframes fx-divider-shimmer {
+ 0% { background-position: 200% 50%; opacity: 0.3; }
+ 50% { opacity: 1; }
+ 100% { background-position: -200% 50%; opacity: 0.3; }
+ }
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn/fonts/webfonts/Vazirmatn-Thin.woff2") format("woff2");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn/fonts/webfonts/Vazirmatn-ExtraLight.woff2") format("woff2");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn/fonts/webfonts/Vazirmatn-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn/fonts/webfonts/Vazirmatn-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn/fonts/webfonts/Vazirmatn-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn/fonts/webfonts/Vazirmatn-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn/fonts/webfonts/Vazirmatn-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn/fonts/webfonts/Vazirmatn-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn/fonts/webfonts/Vazirmatn-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: Vazirmatn, system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --animate-neon-pulse: neon-pulse 3s ease-in-out infinite;
+  --animate-halo: halo 4s ease-in-out infinite;
+
+  --color-brand-red: var(--brand-red);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-phosphor: var(--brand-phosphor);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Shadow Scale - Material Design inspired */
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+
+  /* Brand Shadows — purple/red/blue palette */
+  --shadow-brand-xs: 0 1px 2px 0 oklch(0.55 0.22 280 / 8%);
+  --shadow-brand-sm: 0 1px 3px 0 oklch(0.55 0.22 280 / 14%), 0 1px 2px -1px oklch(0.65 0.2 280 / 12%);
+  --shadow-brand-md: 0 4px 6px -1px oklch(0.55 0.22 280 / 18%), 0 2px 4px -2px oklch(0.65 0.2 280 / 12%);
+  --shadow-brand-lg: 0 10px 15px -3px oklch(0.55 0.22 280 / 22%), 0 4px 6px -4px oklch(0.65 0.2 280 / 16%);
+  --shadow-brand-xl: 0 20px 25px -5px oklch(0.55 0.22 280 / 28%), 0 8px 10px -6px oklch(0.65 0.2 280 / 22%);
+
+  /* Neon pink/purple primary — vibrant hot-pink (#ec4899-ish) with dark text */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.15 0.03 300);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.02 300);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.02 300);
+  --primary: oklch(0.55 0.22 280);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.95 0.03 280 / 55%);
+  --secondary-foreground: oklch(0.22 0.03 280);
+  --muted: oklch(0.95 0.02 280 / 50%);
+  --muted-foreground: oklch(0.45 0.03 280);
+  --accent: #ef4444;
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.58 0.22 27);
+  --border: oklch(0.9 0.015 280);
+  --input: oklch(0.92 0.015 280);
+  --ring: oklch(0.55 0.22 280);
+  --chart-1: oklch(0.55 0.22 280);
+  --chart-2: #ef4444;
+--chart-3: #3b82f6;
+   --chart-4: oklch(0.55 0.22 280);
+   --chart-5: oklch(0.7 0.15 195);
+   --sidebar: oklch(1 0 0);
+   --sidebar-foreground: oklch(0.15 0.03 300);
+   --sidebar-primary: oklch(0.55 0.22 280);
+   --sidebar-primary-foreground: oklch(0.12 0.03 280);
+   --sidebar-accent: oklch(0.95 0.02 280 / 50%);
+   --sidebar-accent-foreground: oklch(0.22 0.03 280);
+   --sidebar-border: oklch(0.9 0.015 280);
+    --sidebar-ring: oklch(0.55 0.22 280);
+
+  /* Brand Shadows — purple/red/blue palette */
+  --shadow-brand-xs: 0 1px 2px 0 oklch(0.55 0.22 280 / 8%);
+  --shadow-brand-sm: 0 1px 3px 0 oklch(0.55 0.22 280 / 14%), 0 1px 2px -1px oklch(0.65 0.2 280 / 12%);
+  --shadow-brand-md: 0 4px 6px -1px oklch(0.55 0.22 280 / 18%), 0 2px 4px -2px oklch(0.65 0.2 280 / 12%);
+  --shadow-brand-lg: 0 10px 15px -3px oklch(0.55 0.22 280 / 22%), 0 4px 6px -4px oklch(0.65 0.2 280 / 16%);
+  --shadow-brand-xl: 0 20px 25px -5px oklch(0.55 0.22 280 / 28%), 0 8px 10px -6px oklch(0.65 0.2 280 / 22%);
+
+  /* Neon Glow — light mode (purple + red) */
+  --neon-glow-xs: 0 0 6px oklch(0.55 0.22 280 / 25%), 0 0 12px oklch(0.7 0.2 10 / 12%);
+  --neon-glow-sm: 0 0 14px oklch(0.55 0.22 280 / 32%), 0 0 4px oklch(0.7 0.2 10 / 20%);
+  --neon-glow-md: 0 0 22px oklch(0.55 0.22 280 / 40%), 0 0 10px oklch(0.7 0.2 10 / 26%);
+  --neon-glow-lg: 0 0 32px oklch(0.55 0.22 280 / 50%), 0 0 16px oklch(0.7 0.2 10 / 35%);
+
+  /* Brand Colors */
+  --brand-red: #ef4444;
+  --brand-blue: #3b82f6;
+  --brand-phosphor: #22c55e;
+}
+
+.dark {
+   --background: oklch(0.1 0.008 285);
+   --foreground: oklch(0.94 0.015 300);
+   --card: oklch(0.14 0.008 285);
+   --card-foreground: oklch(0.92 0.012 300);
+   --popover: oklch(0.14 0.008 285);
+   --popover-foreground: oklch(0.94 0.015 300);
+    --primary: oklch(0.55 0.22 280);
+    --primary-foreground: oklch(0.98 0 0);
+   --secondary: oklch(1 0 0 / 8%);
+    --secondary-foreground: oklch(0.78 0.015 280);
+    --muted: oklch(1 0 0 / 6%);
+    --muted-foreground: oklch(0.7 0.015 280);
+    --accent: #ef4444;
+    --accent-foreground: oklch(0.98 0 0);
+   --destructive: oklch(0.7 0.19 22);
+   --border: oklch(1 0 0 / 10%);
+   --input: oklch(1 0 0 / 14%);
+   --ring: oklch(0.55 0.22 280);
+   --chart-1: oklch(0.55 0.22 280);
+   --chart-2: oklch(0.7 0.2 10);
+    --chart-3: #3b82f6;
+    --chart-4: oklch(0.55 0.22 280);
+   --chart-5: oklch(0.7 0.15 195);
+   --sidebar: oklch(0.14 0.008 285);
+   --sidebar-foreground: oklch(0.94 0.015 300);
+   --sidebar-primary: oklch(0.55 0.22 280);
+   --sidebar-primary-foreground: oklch(0.1 0.008 285);
+   --sidebar-accent: oklch(1 0 0 / 8%);
+    --sidebar-accent-foreground: oklch(0.78 0.015 280);
+   --sidebar-border: oklch(1 0 0 / 10%);
+   --sidebar-ring: oklch(0.55 0.22 280);
+
+   --neon-glow-xs: 0 0 8px oklch(0.55 0.22 280 / 35%);
+   --neon-glow-sm: 0 0 16px oklch(0.55 0.22 280 / 40%), 0 0 5px oklch(0.7 0.2 10 / 30%);
+   --neon-glow-md: 0 0 24px oklch(0.55 0.22 280 / 50%), 0 0 10px oklch(0.7 0.2 10 / 35%);
+   --neon-glow-lg: 0 0 36px oklch(0.55 0.22 280 / 55%), 0 0 14px oklch(0.7 0.2 10 / 40%);
+
+   /* Brand Colors — same values work in dark mode */
+   --brand-red: #ef4444;
+   --brand-blue: #3b82f6;
+   --brand-phosphor: #22c55e;
+ }
+
+/* Dark-mode helper utilities — used to swap explicit slate-* utility classes
+   that appear inside header/hero/footer components which reference slate shades
+   directly. Keeping these in one place makes the dark palette easy to tune. */
+.dark .text-slate-900 { color: oklch(0.97 0.003 285); }
+.dark .text-slate-800 { color: oklch(0.87 0.004 285); }
+.dark .text-slate-700 { color: oklch(0.8 0.006 285); }
+.dark .text-slate-600 { color: oklch(0.7 0.012 285); }
+.dark .text-slate-500 { color: oklch(0.62 0.012 285); }
+.dark .text-slate-400 { color: oklch(0.55 0.012 285); }
+
+.dark .bg-white { background-color: oklch(0.18 0.008 285); }
+.dark .bg-slate-50 { background-color: oklch(0.23 0.007 285); }
+.dark .bg-slate-100 { background-color: oklch(0.26 0.008 285); }
+
+.dark .border-slate-100 { border-color: oklch(1 0 0 / 8%); }
+.dark .border-slate-200 { border-color: oklch(1 0 0 / 12%); }
+.dark .border-slate-300 { border-color: oklch(1 0 0 / 16%); }
+
+.dark .ring-white { --tw-ring-color: oklch(0.18 0.008 285); }
+.dark .ring-slate-200 { --tw-ring-color: oklch(1 0 0 / 14%); }
+
+/* Header / hero gradient surfaces in dark mode */
+.dark .from-violet-50 { --tw-gradient-from: oklch(0.55 0.18 295 / 12%); }
+.dark .to-purple-50 { --tw-gradient-to: oklch(0.6 0.18 295 / 8%); }
+.dark .from-violet-50\/50 { --tw-gradient-from: oklch(0.55 0.18 295 / 8%); }
+.dark .to-purple-50\/50 { --tw-gradient-to: oklch(0.6 0.18 295 / 5%); }
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    overflow-x: hidden;
+    color-scheme: light dark;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv01";
+    overflow-x: hidden;
+  }
+   /* RTL: ensure proper text direction for inputs */
+  input,
+  textarea {
+    text-align: right;
+  }
+  [dir="ltr"] input,
+  [dir="ltr"] textarea {
+    text-align: left;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ---- Custom scrollbar ---- */
+@layer utilities {
+  .scrollbar-hide {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: color-mix(in oklch, var(--primary) 40%, transparent);
+    border-radius: 9999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in oklch, var(--primary) 70%, transparent);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .glass {
+    background: color-mix(in oklch, var(--card) 75%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .mask-fade-l {
+    -webkit-mask-image: linear-gradient(to left, black 80%, transparent);
+    mask-image: linear-gradient(to left, black 80%, transparent);
+  }
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+}
+
+/* ---- Keyframe animations ---- */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+[dir="rtl"] .animate-marquee {
+  animation-direction: reverse;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--primary) 50%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 12px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+.animate-pulse-ring {
+  animation: pulse-ring 2s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Marquee brand track */
+@keyframes scroll-x {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+.animate-scroll-x {
+  animation: scroll-x 28s linear infinite;
+}
+.animate-scroll-x:hover {
+  animation-play-state: paused;
+}
+
+/* ---- Neon pink 3D theme — keyframes ---- */
+
+@keyframes neon-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 6px oklch(0.55 0.22 280 / 25%), 0 0 14px oklch(0.7 0.2 10 / 15%);
+  }
+  50% {
+    box-shadow: 0 0 18px oklch(0.55 0.22 280 / 45%), 0 0 36px oklch(0.7 0.2 10 / 30%), 0 0 6px oklch(0.55 0.22 280 / 50%);
+  }
+}
+.animate-neon-pulse {
+  animation: neon-pulse 3s ease-in-out infinite;
+}
+
+@keyframes halo {
+  0% {
+    box-shadow: 0 0 10px oklch(0.55 0.22 280 / 20%), 0 0 25px oklch(0.7 0.2 10 / 10%) inset;
+  }
+  33% {
+    box-shadow: 0 0 20px oklch(0.55 0.22 280 / 35%), 0 0 45px oklch(0.7 0.2 10 / 20%), 0 0 12px oklch(0.55 0.22 280 / 25%) inset;
+  }
+  66% {
+    box-shadow: 0 0 14px oklch(0.65 0.2 280 / 30%), 0 0 32px oklch(0.55 0.22 280 / 15%) inset;
+  }
+  100% {
+    box-shadow: 0 0 10px oklch(0.55 0.22 280 / 20%), 0 0 25px oklch(0.7 0.2 10 / 10%) inset;
+  }
+}
+.animate-halo {
+  animation: halo 4s ease-in-out infinite;
+}
+
+@keyframes neon-hue-shift {
+  0%,
+  100% {
+    --tw-shadow-color: oklch(0.55 0.22 280);
+    filter: hue-rotate(0deg);
+  }
+  33% {
+    filter: hue-rotate(12deg);
+  }
+  66% {
+    filter: hue-rotate(-8deg);
+  }
+}
+
+/* ---- Neon hover effects (utilities) ---- */
+
+/* Buttons: soft neon pink glow ring on hover/focus */
+@layer utilities {
+  .btn-neon-glow {
+    transition:
+      box-shadow 0.3s ease,
+      border-color 0.3s ease,
+      background 0.3s ease;
+  }
+  .btn-neon-glow:hover,
+  .btn-neon-glow:focus-visible {
+    box-shadow:
+      var(--neon-glow-sm),
+      0 0 0 1px oklch(0.55 0.22 280 / 35%);
+    border-color: oklch(0.55 0.22 280 / 40%);
+  }
+  .btn-neon-glow:active {
+    box-shadow: var(--neon-glow-xs);
+  }
+
+  /* Cards: neon 3D lift + coloured glow on hover */
+  .card-neon-glow {
+    transition:
+      transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.35s ease;
+  }
+  .card-neon-glow:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      var(--neon-glow-md),
+      0 18px 30px -12px oklch(0.55 0.22 280 / 18%);
+    border-color: oklch(0.55 0.22 280 / 30%);
+  }
+
+  /* Neon gradient text (animated hue-shift variant) */
+  .neon-gradient-text {
+    background: linear-gradient(135deg, oklch(0.55 0.22 280), oklch(0.7 0.2 10), oklch(0.55 0.22 280));
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: gradient-shift 4s ease-in-out infinite;
+  }
+}
+
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Update existing gradient-text to pink/purple neon palette */
+.gradient-text,
+.text-gradient {
+   background: linear-gradient(
+     135deg,
+     oklch(0.55 0.22 280),
+     oklch(0.7 0.2 10)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ========= Brand Shadows — updated to neon pink (also redeclared in :root / .dark) ========= */
+
+/* ---- Task 6-b: button / card micro-interactions ---- */
+
+/* Light sweep on hover — pseudo-element sweeps left-to-right across the button */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  /* In RTL the sweep should visually go left-to-right; using inset-inline-end
+     keeps the start edge consistent in both directions. */
+  inset-inline-end: -150%;
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  pointer-events: none;
+  transition: inset-inline-end 0.55s ease;
+  z-index: 1;
+}
+.btn-shine:hover::after,
+.btn-shine:focus-visible::after {
+  inset-inline-end: 150%;
+}
+/* Ensure label/icon sit above the sheen */
+.btn-shine > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Smooth shadow lift for cards on hover */
+.card-lift {
+  transition:
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease;
+  will-change: transform;
+}
+.card-lift:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 18px 30px -12px oklch(0.55 0.22 280 / 18%),
+    0 8px 16px -8px oklch(0.7 0.2 10 / 12%);
+  border-color: oklch(0.55 0.22 280 / 35%);
+}
+
+
+
+/* Slide-in-up — used by scroll revealers / section enter animations */
+@keyframes slide-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-slide-in-up {
+  animation: slide-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Shimmer block — reused inside skeleton placeholders.
+   Combines a slow gradient translate with the existing shimmer-sweep keyframe
+   so each block pulses independently. */
+.shimmer-block {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer-block::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: shimmer-sweep 1.8s ease-in-out infinite;
+}
+.dark .shimmer-block::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 100%
+  );
+}
+
+/* Hide number input spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* ---- New animation keyframes for Task 5-a ---- */
+
+/* Shimmer sweep on product card image hover */
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Gradient border pulse on category showcase */
+@keyframes gradient-pulse {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* Trust badge icon float (translate-y oscillation) */
+@keyframes badge-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* ---- Task 7-b: gift card + product visual keyframes ---- */
+
+/* Gift-card shimmer sweep — diagonal light reflection across the card */
+@keyframes gift-sweep {
+  0% { transform: translateX(-60%) rotate(12deg); }
+  60%, 100% { transform: translateX(160%) rotate(12deg); }
+}
+
+/* Product visual fallback — subtle animated gradient drift */
+@keyframes gradient-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.5; }
+  50% { transform: translate(8%, 6%) scale(1.05); opacity: 0.8; }
+}
+
+/* Newsletter confetti-like burst on success */
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-12px) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(80px) rotate(360deg);
+    opacity: 0;
+  }
+}
+.confetti-piece {
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  animation: confetti-fall 1.4s ease-out forwards;
+}
+
+/* Subtle shake used by cart quantity controls when the max is reached */
+@keyframes io-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-3px); }
+  40% { transform: translateX(3px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(2px); }
+}
+.io-shake {
+  animation: io-shake 0.45s ease-in-out;
+}
+
+/* Vaulted shadow (rounded soft shadow — neon pink variant) */
+.shadow-vaulted {
+   box-shadow:
+     0 10px 25px -5px oklch(0.55 0.22 280 / 15%),
+     0 8px 10px -6px oklch(0.7 0.2 10 / 12%),
+     0 2px 4px -1px oklch(0 0 0 / 5%);
+   border-radius: 1rem;
+}
+
+/* ---- Colorful moving shadow effect (GPU‑friendly via pseudo‑element + transform) ---- */
+
+@keyframes color-shadow-drift {
+  0% {
+    transform: translate(0%, 0%) scale(1);
+    opacity: 0.6;
+  }
+  20% {
+    transform: translate(8%, -6%) scale(1.08);
+    opacity: 0.7;
+  }
+  40% {
+    transform: translate(-6%, 4%) scale(0.92);
+    opacity: 0.5;
+  }
+  60% {
+    transform: translate(10%, 6%) scale(1.04);
+    opacity: 0.65;
+  }
+  80% {
+    transform: translate(-8%, -4%) scale(0.96);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(0%, 0%) scale(1);
+    opacity: 0.6;
+  }
+}
+
+.color-shadow-glow {
+  position: relative;
+  z-index: 0;
+}
+
+.color-shadow-glow::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  border-radius: inherit;
+  background: conic-gradient(
+    from 0deg,
+    oklch(0.55 0.22 280 / 0.5),
+    oklch(0.7 0.2 10 / 0.4),
+    oklch(0.6 0.25 240 / 0.45),
+    oklch(0.5 0.2 320 / 0.4),
+    oklch(0.55 0.22 280 / 0.5)
+  );
+  filter: blur(24px);
+  animation: color-shadow-drift 7s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .color-shadow-glow::before {
+    animation: none;
+    opacity: 0.3;
+  }
+}
+
+/* Variant for buttons — smaller, tighter blur */
+.color-shadow-glow-sm::before {
+  inset: -40%;
+  filter: blur(12px);
+  animation-duration: 5s;
+}
+
+/* Button pulse glow — subtle colorful shadow shift (GPU‑light, for small elements) */
+@keyframes btn-glow-pulse {
+  0%, 100% {
+    box-shadow: 0 4px 14px oklch(0.55 0.22 280 / 0.3);
+  }
+  33% {
+    box-shadow: 0 4px 20px oklch(0.7 0.2 10 / 0.25);
+  }
+  66% {
+    box-shadow: 0 4px 20px oklch(0.6 0.25 240 / 0.25);
+  }
+}
+
+.btn-color-glow {
+  animation: btn-glow-pulse 4s ease-in-out infinite;
+  will-change: box-shadow;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-color-glow {
+    animation: none;
+  }
+}
+
+/* ---- Rank gradient utilities (purple → green) ---- */
+.rank-gradient {
+  background: linear-gradient(135deg, #a855f7, #22c55e);
+}
+.rank-gradient-text {
+  background: linear-gradient(135deg, #a855f7, #22c55e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.rank-gradient-border {
+  border-image: linear-gradient(135deg, #a855f7, #22c55e) 1;
+}
+
+/* Chat widget — move higher on mobile (2cm ≈ 56px) */
+@media (max-width: 767px) {
+  [class*="iranofogh"] [class*="chat"],
+  [id*="iranofogh"] {
+    bottom: 80px !important;
+  }
+}
+
+/* ============================================================
+   FX Effects — 3D text / perspective button / gradient slide
+   ============================================================ */
+
+/* ---- 3D layered text ---- */
+.fx-text-3d {
+  margin: 0;
+  font-size: 56px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #fff;
+  text-shadow:
+    1px 1px 0 #cbd5e1,
+    2px 2px 0 #cbd5e1,
+    3px 3px 0 #cbd5e1,
+    4px 4px 0 #94a3b8,
+    5px 5px 0 #94a3b8,
+    6px 6px 0 #64748b,
+    7px 7px 0 #64748b,
+    8px 8px 0 #475569,
+    9px 9px 0 #334155,
+    10px 10px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* ---- Perspective 3D button (hover-only simplified, no JS required) ---- */
+.fx-btn-perspective {
+  position: relative;
+  padding: 14px 36px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #f97316, #ec4899);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transform: perspective(600px) rotateX(0deg) rotateY(0deg);
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease;
+  box-shadow: 0 8px 20px -8px rgba(249, 115, 22, 0.6);
+  transform-style: preserve-3d;
+}
+.fx-btn-perspective:hover {
+  transform: perspective(600px) rotateX(6deg) rotateY(-6deg);
+  box-shadow: 0 18px 35px -12px rgba(236, 72, 153, 0.7);
+}
+.fx-btn-perspective:active {
+  transform: perspective(600px) rotateX(2deg) rotateY(-2deg);
+}
+
+/* ---- Gradient slide button ---- */
+.fx-btn-gradient-slide {
+  position: relative;
+  border: none;
+  cursor: pointer;
+  padding: 14px 36px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: #fff;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #8b5cf6, #ec4899, #8b5cf6);
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+  box-shadow: 0 10px 25px -10px rgba(139, 92, 246, 0.6);
+  transition: background-position 0.6s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+.fx-btn-gradient-slide:hover {
+  background-position: 100% 50%;
+  transform: translateY(-2px);
+  box-shadow: 0 18px 35px -12px rgba(236, 72, 153, 0.7);
+}
+.fx-btn-gradient-slide:active {
+  transform: translateY(0);
+}
+
+/* ---- Animated gradient border ---- */
+.fx-border-gradient {
+  position: relative;
+  padding: 28px 36px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2937;
+  border: 3px solid transparent;
+  border-radius: 8px;
+  background: #fff;
+  background-clip: padding-box;
+  animation: fx-border-hue 6s linear infinite;
+}
+.fx-border-gradient::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(120deg, #8b5cf6, #ec4899, #f59e0b, #22d3ee);
+  animation: fx-border-hue 6s linear infinite;
+}
+@keyframes fx-border-hue {
+  to { filter: hue-rotate(360deg); }
+}
+
+/* Dark mode adjustments for FX components */
+.dark .fx-text-3d {
+  color: #fff;
+  text-shadow:
+    1px 1px 0 #475569,
+    2px 2px 0 #475569,
+    3px 3px 0 #334155,
+    4px 4px 0 #334155,
+    5px 5px 0 #1e293b,
+    6px 6px 0 #1e293b,
+    7px 7px 0 #0f172a,
+    8px 8px 0 #0f172a,
+    9px 9px 0 #020617,
+    10px 10px 18px rgba(0, 0, 0, 0.6);
+}
+.dark .fx-border-gradient {
+  color: #f3f4f6;
+  background: oklch(0.14 0.008 285);
+}
+
+.fx-stage-dark {
+  background: #0b1020;
+}
+
+.fx-text-typewriter {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 700;
+  font-family: ui-monospace, monospace;
+  color: #22d3ee;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid #22d3ee;
+  width: 13ch;
+  animation:
+    fx-tw-type 3s steps(13) infinite alternate,
+    fx-tw-caret 0.7s step-end infinite;
+}
+
+@keyframes fx-tw-type {
+  0%   { width: 0; }
+  60%, 100% { width: 13ch; }
+}
+
+@keyframes fx-tw-caret {
+  50% { border-color: transparent; }
+}
+
+.fx-hover-zoom {
+  position: relative;
+  width: 280px;
+  height: 180px;
+  border-radius: 14px;
+  overflow: hidden;
+  margin: 0;
+  cursor: pointer;
+  box-shadow: 0 14px 30px -10px rgba(0,0,0,0.4);
+}
+.fx-hover-zoom img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fx-hover-zoom:hover img { transform: scale(1.12); }
+
+.fx-hover-zoom figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16px;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  transform: translateY(100%);
+  transition: transform 0.4s ease;
+  display: flex;
+  flex-direction: column;
+}
+.fx-hover-zoom figcaption strong { font-size: 16px; }
+.fx-hover-zoom figcaption span { font-size: 12px; opacity: 0.85; }
+.fx-hover-zoom:hover figcaption { transform: translateY(0); }
+
+.fx-text-neon {
+  margin: 0;
+  font-size: clamp(28px, 5vw, 56px);
+  font-weight: 800;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 6px;
+  text-shadow:
+    0 0 6px #fff,
+    0 0 14px #fff,
+    0 0 28px #ec4899,
+    0 0 60px #ec4899,
+    0 0 90px #ec4899;
+  animation: fx-flicker 3.2s infinite alternate;
+}
+@keyframes fx-flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    text-shadow:
+      0 0 6px #fff, 0 0 14px #fff,
+      0 0 28px #ec4899, 0 0 60px #ec4899, 0 0 90px #ec4899;
+    opacity: 1;
+  }
+  20%, 24%, 55% {
+    text-shadow: none;
+    opacity: 0.5;
+  }
+}
+
+.fx-text-marker {
+  margin: 0;
+  font-size: 44px;
+  font-weight: 800;
+  color: #1f2937;
+}
+.fx-text-marker span {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+.fx-text-marker span::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: 4px;
+  height: 18px;
+  background: linear-gradient(90deg, #fde047, #fbbf24);
+  z-index: -1;
+  border-radius: 3px;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: fx-marker-draw 2.5s ease-in-out infinite;
+}
+@keyframes fx-marker-draw {
+  0%, 100% { transform: scaleX(0); transform-origin: left; }
+  40%      { transform: scaleX(1); transform-origin: left; }
+  60%      { transform: scaleX(1); transform-origin: right; }
+  100%     { transform: scaleX(0); transform-origin: right; }
+}
+
+.fx-btn-perspective {
+  padding: 14px 36px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #f97316, #ec4899);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transform: perspective(600px) rotateX(var(--rx, 0)) rotateY(var(--ry, 0));
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease;
+  box-shadow: 0 8px 20px -8px rgba(249, 115, 22, 0.6);
+  transform-style: preserve-3d;
+}
+.fx-btn-perspective:hover {
+  box-shadow: 0 18px 35px -12px rgba(236, 72, 153, 0.7);
+}
+
+.fx-hover-shine-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  cursor: pointer;
+}
+.fx-hover-shine-card-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+  font-weight: 700;
+  font-size: 20px;
+  box-shadow: 0 12px 30px -10px rgba(99,102,241,0.5);
+}
+.fx-hover-shine-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.4),
+    transparent
+  );
+  transform: skewX(-25deg);
+  transition: left 0.7s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+.fx-hover-shine-card:hover::before {
+  left: 150%;
+}
+
+/* Stronger card shadows: ~20% more depth than default Tailwind shadows */
+.shadow-strong-sm {
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+}
+.shadow-strong {
+  box-shadow: 0 4px 7px -1px rgb(0 0 0 / 0.12), 0 2px 5px -2px rgb(0 0 0 / 0.12);
+}
+.hover\:shadow-strong:hover {
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.12), 0 4px 6px -4px rgb(0 0 0 / 0.12);
+}
+
+.fx-border-glow {
+  position: relative;
+  border-radius: 12px;
+  background: #0b1020;
+  color: #fff;
+  font-weight: 600;
+}
+.fx-border-glow::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 14px;
+  background: linear-gradient(45deg, #8b5cf6, #ec4899, #f59e0b, #22d3ee, #8b5cf6);
+  background-size: 300% 300%;
+  z-index: -1;
+  animation: fx-border-glow-flow 4s linear infinite;
+  filter: blur(6px);
+  opacity: 0.6;
+}
+.fx-border-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: #0b1020;
+  z-index: -1;
+}
+@keyframes fx-border-glow-flow {
+  to { background-position: 300% 50%; }
+}
+
+/* Flip card base */
+.fx-card-flip {
+  position: relative;
+  width: 220px;
+  height: 140px;
+  perspective: 1200px;
+  cursor: pointer;
+}
+.fx-card-flip-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 16px;
+  backface-visibility: hidden;
+  transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+.fx-card-flip-front {
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+  box-shadow: none;
+  border: none;
+}
+.fx-card-flip-back {
+  background: transparent;
+  transform: rotateY(180deg);
+  color: inherit;
+  overflow: visible;
+  box-shadow: none;
+  border: none;
+}
+.fx-card-flip:hover .fx-card-flip-front { transform: rotateY(-180deg); }
+.fx-card-flip:hover .fx-card-flip-back { transform: rotateY(0); }
+.fx-card-flip-icon { font-size: 32px; }
+.fx-card-flip-face p { margin: 0; font-weight: 700; font-size: 14px; }
+
+.fx-btn-pull {
+  position: relative;
+  padding: 8px 2px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2937;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+.fx-btn-pull::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  right: 50%;
+  bottom: 0;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    #8b5cf6 0,
+    #8b5cf6 4px,
+    transparent 4px,
+    transparent 7px
+  );
+  transition: left 0.35s ease, right 0.35s ease;
+}
+.fx-btn-pull:hover::after {
+  left: 0;
+  right: 0;
+}
+.fx-btn-pull:hover { color: #8b5cf6; }
+
+/* ---- Respect user motion preferences: disable non-essential animation ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.shimmer-block {
+  position: relative;
+  overflow: hidden;
+  background-color: #e5e7eb;
+}
+.shimmer-block::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+
+

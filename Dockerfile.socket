@@ -1,0 +1,20 @@
+# ─── WebSocket Server Container ─────────────────────────────────
+FROM node:20-alpine AS runner
+
+WORKDIR /app
+
+# Copy only the socket server file and required node_modules
+COPY socket-server.js .
+COPY package.json package-lock.json* ./
+
+RUN npm install --omit=dev && \
+    npm install @socket.io/redis-adapter redis 2>/dev/null || true
+
+EXPOSE 3001
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD wget -qO- http://localhost:3001/health || exit 1
+
+USER node
+
+CMD ["node", "socket-server.js"]

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="circ">
+      <circle cx="256" cy="256" r="256"/>
+    </clipPath>
+    <radialGradient id="sunGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="85%" stop-color="#FFFDE7"/>
+      <stop offset="100%" stop-color="#FFF9C4"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFD600"/>
+      <stop offset="100%" stop-color="#FFB300"/>
+    </linearGradient>
+    <linearGradient id="navyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#102A50"/>
+      <stop offset="100%" stop-color="#0A1A35"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#circ)">
+
+    <!-- Gold upper half -->
+    <rect x="0" y="0" width="512" height="258" fill="url(#goldGrad)"/>
+
+    <!-- Navy lower half -->
+    <rect x="0" y="254" width="512" height="258" fill="url(#navyGrad)"/>
+
+    <!-- ===== 16 UNIFORM SUNBURST RAYS ===== -->
+    <g fill="#FFFFFF">
+      <!-- Ray 0° (straight up) -->
+      <polygon points="256,-5 244,118 268,118"/>
+      <!-- Ray 22.5° -->
+      <polygon points="354,24 287,116 305,128"/>
+      <!-- Ray 45° -->
+      <polygon points="440,92 338,154 352,172"/>
+      <!-- Ray 67.5° -->
+      <polygon points="496,182 384,210 389,234"/>
+      <!-- Ray 90° (right) -->
+      <polygon points="517,256 389,244 389,268"/>
+      <!-- Ray 112.5° -->
+      <polygon points="496,330 389,278 384,302"/>
+      <!-- Ray 135° -->
+      <polygon points="440,420 352,340 338,358"/>
+      <!-- Ray 157.5° -->
+      <polygon points="354,488 305,382 287,396"/>
+      <!-- Ray 180° (straight down) -->
+      <polygon points="256,517 268,394 244,394"/>
+      <!-- Ray 202.5° -->
+      <polygon points="158,488 225,396 207,382"/>
+      <!-- Ray 225° -->
+      <polygon points="72,420 174,358 160,340"/>
+      <!-- Ray 247.5° -->
+      <polygon points="16,330 128,302 123,278"/>
+      <!-- Ray 270° (left) -->
+      <polygon points="-5,256 123,268 123,244"/>
+      <!-- Ray 292.5° -->
+      <polygon points="16,182 123,234 128,210"/>
+      <!-- Ray 315° -->
+      <polygon points="72,92 160,172 174,154"/>
+      <!-- Ray 337.5° -->
+      <polygon points="158,24 207,128 225,116"/>
+    </g>
+
+    <!-- ===== WHITE SUN CIRCLE ===== -->
+    <circle cx="256" cy="195" r="76" fill="url(#sunGrad)"/>
+    <circle cx="256" cy="195" r="76" fill="none" stroke="#FFE082" stroke-width="1.5" opacity="0.5"/>
+
+    <!-- ===== CURVED ROAD (narrower, more proportional) ===== -->
+    <!-- Road body -->
+    <path d="M 234,512 
+             C 220,440 206,365 218,295 
+             C 228,258 244,226 256,198
+             C 268,226 284,258 294,295 
+             C 306,365 292,440 278,512 Z"
+          fill="#FFFFFF"/>
+
+    <!-- Road center dashed line -->
+    <path d="M 256,500 
+             C 256,432 257,368 256,300 
+             C 255,262 256,230 256,202"
+          fill="none" stroke="#102A50" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="16,11"/>
+
+    <!-- Subtle road edge highlights -->
+    <path d="M 237,510 C 223,440 210,368 221,298 C 231,260 246,230 256,204"
+          fill="none" stroke="#E8E8E8" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+    <path d="M 275,510 C 289,440 302,368 291,298 C 281,260 266,230 256,204"
+          fill="none" stroke="#E8E8E8" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+
+  </g>
+
+  <!-- Subtle circle border -->
+  <circle cx="256" cy="256" r="255" fill="none" stroke="#0A1A35" stroke-width="1.5" opacity="0.12"/>
+</svg>
