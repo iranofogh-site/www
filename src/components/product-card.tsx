@@ -23,7 +23,6 @@ import { useCartStore } from "@/store/cart-store"
 import { useWishlistStore } from "@/store/wishlist-store"
 import { useRecentlyViewedStore } from "@/store/recently-viewed-store"
 import { useShallow } from "zustand/react/shallow"
-import Link from "next/link"
 
 interface ProductCardProps {
   product: Product
@@ -118,9 +117,7 @@ export function ProductCard({ product, className, flashSale, priority, small }: 
   }
 
   return (
-    <Link
-      href={`/products/${product.slug}`}
-      className="block h-full w-[96%] mx-auto"
+    <div
       onClick={() => {
         addRecentlyViewed({
           productId: product.id,
@@ -131,7 +128,9 @@ export function ProductCard({ product, className, flashSale, priority, small }: 
           price: product.price,
           oldPrice: product.oldPrice,
         })
+        router.push(`/products/${product.slug}`)
       }}
+      className="block h-full w-[96%] mx-auto"
     >
       <motion.div
         initial={{ opacity: 0, y: 12 }}
@@ -287,13 +286,11 @@ export function ProductCard({ product, className, flashSale, priority, small }: 
 
         {/* Price */}
         <div className="mt-1 flex flex-wrap items-end justify-center gap-x-2 gap-y-1">
-          <Link
-            href={`/products/${product.slug}`}
-            onClick={(e) => e.stopPropagation()}
+          <span
             className="inline-flex items-center rounded-xl border-2 border-blue-500 bg-blue-50 px-3 py-1.5 text-base font-extrabold text-rose-600 transition-all hover:translate-y-[-5px] hover:bg-blue-100 sm:text-lg"
           >
             {formatPrice(product.price)}
-          </Link>
+          </span>
           {product.oldPrice && product.oldPrice > product.price && (
             <span className="text-[11px] text-muted-foreground line-through sm:text-xs">
               {formatNumber(product.oldPrice)}
@@ -329,8 +326,8 @@ export function ProductCard({ product, className, flashSale, priority, small }: 
           {outOfStock ? "ناموجود" : "افزودن به سبد خرید"}
         </Button>
       </div>
-    </motion.div>
-    </Link>
+      </motion.div>
+    </div>
   )
 }
 

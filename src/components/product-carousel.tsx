@@ -8,6 +8,8 @@ import { cn } from "@/lib/utils"
 import { Icon } from "@/components/icon"
 import { ProductCard } from "@/components/product-card"
 import { DragScroll } from "@/components/drag-scroll"
+import Link from "next/link"
+import { useRouter } from "next/navigation"
 
 interface ProductCarouselProps {
   title: string
@@ -32,7 +34,16 @@ export function ProductCarousel({
   cardClassName,
   timer,
 }: ProductCarouselProps) {
+  const router = useRouter()
   const trackRef = React.useRef<HTMLDivElement>(null)
+  const handleCardClick = React.useCallback(
+    (slug?: string) => {
+      if (!slug) return
+      router.push(`/products/${slug}`)
+      window.scrollTo({ top: 0, behavior: "smooth" })
+    },
+    [router]
+  )
 
   if (products.length === 0) return null
 
@@ -86,13 +97,19 @@ export function ProductCarousel({
             <Icon name="ChevronLeft" size={18} />
           </button>
           {action}
-          {viewAllHref && (
-            <a
+          {viewAllHref ? (
+            <Link
               href={viewAllHref}
-              className="hidden text-sm font-medium text-primary transition-colors hover:text-primary/80 sm:inline-flex"
+              className="hidden text-sm font-medium text-primary transition-colors hover:text-primary/80 sm:inline-flex items-center gap-1"
             >
+              <span>مشاهده همه</span>
+              <Icon name="ChevronLeft" size={18} />
+            </Link>
+          ) : (
+            <span className="hidden text-sm font-medium text-primary sm:inline-flex items-center gap-1">
               مشاهده همه
-            </a>
+              <Icon name="ChevronLeft" size={18} />
+            </span>
           )}
         </div>
       </div>
@@ -111,7 +128,9 @@ export function ProductCarousel({
               transition={{ duration: 0.3, delay: Math.min(i * 0.04, 0.3) }}
               className="w-[240px] h-full"
             >
-              <ProductCard product={p} className={cardClassName} />
+              <Link href={`/products/${p.slug}`} className="block h-full">
+                <ProductCard product={p} className={cardClassName} />
+              </Link>
             </motion.div>
           </div>
         ))}
