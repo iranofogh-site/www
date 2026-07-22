@@ -23,6 +23,7 @@ import { useCartStore } from "@/store/cart-store"
 import { useWishlistStore } from "@/store/wishlist-store"
 import { useRecentlyViewedStore } from "@/store/recently-viewed-store"
 import { useShallow } from "zustand/react/shallow"
+import { useRouter } from "next/navigation"
 
 interface ProductCardProps {
   product: Product
@@ -44,6 +45,7 @@ export function ProductCard({ product, className, flashSale, priority, small }: 
 
   const discount = discountPercent(product.price, product.oldPrice)
   const outOfStock = product.stock <= 0
+  const router = useRouter()
   const { title, rest } = splitProductName(product.name)
 
   const handleBadgeClick = (e: React.MouseEvent) => {
