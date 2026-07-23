@@ -59,8 +59,9 @@ export function ProductGallery({ product, className }: ProductGalleryProps) {
             decoding="sync"
             className={cn(
               "object-contain transition-transform duration-200",
-              zoom ? "scale-150" : "scale-100",
+              zoom ? "scale-110" : "scale-100",
             )}
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 60vw"
             style={
               zoom
                 ? { transformOrigin: `${zoom.x}% ${zoom.y}%` }

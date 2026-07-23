@@ -5,7 +5,6 @@ import dynamic from "next/dynamic"
 import type { Product } from "@/lib/types"
 
 import { ScrollProgress } from "@/components/scroll-progress"
-import { HeroSlider } from "@/components/hero-slider"
 import { ProductCarousel } from "@/components/product-carousel"
 import { ProductSection } from "@/components/product-section"
 import { AboutSection } from "@/components/about-section"
@@ -23,6 +22,7 @@ import { FaqSection } from "@/components/faq-section"
 import { FlashSaleSection } from "@/components/flash-sale-section"
 import { CategoryImageStrip } from "@/components/category-image-strip"
 import { BrandCarousel } from "@/components/brand-carousel"
+import { HeroGrid } from "@/components/heros/hero-grid"
 
 export default function Home() {
   const [discounted, setDiscounted] = React.useState<Product[]>([])
@@ -80,7 +80,7 @@ export default function Home() {
       <main className="flex-1">
         {/* Hero */}
         <section id="home" className="mt-3 sm:mt-5 md:mt-6">
-          <HeroSlider />
+          <HeroGrid />
         </section>
 
         {/* Category strip */}
