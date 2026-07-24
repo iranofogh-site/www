@@ -1,7 +1,8 @@
 // ─── GraphQL Schema & Resolvers ─────────────────────────────────
 import { buildSchema } from "graphql"
 import { prisma } from "@/lib/prisma"
-import type { Prisma } from "@prisma/client"
+
+const p = prisma as any
 
 export const schema = buildSchema(`
   type Product {
@@ -137,8 +138,8 @@ export const resolvers = {
     else if (args.sort === "newest") orderBy.createdAt = "desc"
     else orderBy.createdAt = "desc"
 
-    return prisma.product.findMany({
-      where: where as Prisma.ProductWhereInput,
+    return p.product.findMany({
+      where: where as any,
       orderBy,
       take: (args.limit as number) || 20,
       skip: (args.offset as number) || 0,
@@ -148,15 +149,15 @@ export const resolvers = {
 
   async product(args: { id?: string; slug?: string }) {
     const where = args.id ? { id: args.id } : { slug: args.slug }
-    return prisma.product.findUnique({
-      where: where as Prisma.ProductWhereUniqueInput,
+    return p.product.findUnique({
+      where: where as any,
       include: { categoryRel: true },
     })
   },
 
   async featuredProducts() {
-    return prisma.product.findMany({
-      where: { status: "published", featured: true } as Prisma.ProductWhereInput,
+    return p.product.findMany({
+      where: { status: "published", featured: true },
       take: 8,
       orderBy: { createdAt: "desc" },
       include: { categoryRel: true },
@@ -164,8 +165,8 @@ export const resolvers = {
   },
 
   async newProducts() {
-    return prisma.product.findMany({
-      where: { status: "published" } as Prisma.ProductWhereInput,
+    return p.product.findMany({
+      where: { status: "published" },
       take: 8,
       orderBy: { createdAt: "desc" },
       include: { categoryRel: true },
@@ -173,8 +174,8 @@ export const resolvers = {
   },
 
   async saleProducts() {
-    return prisma.product.findMany({
-      where: { status: "published", salePrice: { not: null } } as Prisma.ProductWhereInput,
+    return p.product.findMany({
+      where: { status: "published", salePrice: { not: null } },
       take: 8,
       orderBy: { createdAt: "desc" },
       include: { categoryRel: true },
@@ -182,13 +183,13 @@ export const resolvers = {
   },
 
   async categories() {
-    return prisma.category.findMany({
+    return p.category.findMany({
       include: { children: true, _count: { select: { products: true } } },
     })
   },
 
   async category(args: { slug: string }) {
-    return prisma.category.findUnique({
+    return p.category.findUnique({
       where: { slug: args.slug },
       include: { children: true, products: true },
     })
@@ -196,7 +197,7 @@ export const resolvers = {
 
   async orders(args: { status?: string; limit?: number; offset?: number }) {
     const where = args.status ? { status: args.status } : {}
-    return prisma.order.findMany({
+    return p.order.findMany({
       where,
       take: args.limit || 20,
       skip: args.offset || 0,
@@ -206,7 +207,7 @@ export const resolvers = {
   },
 
   async order(args: { id: string }) {
-    return prisma.order.findUnique({
+    return p.order.findUnique({
       where: { id: args.id },
       include: { items: true },
     })
@@ -214,7 +215,7 @@ export const resolvers = {
 
   async myOrders(_args: unknown, context: Context) {
     if (!context.userId) return []
-    return prisma.order.findMany({
+    return p.order.findMany({
       where: { userId: context.userId },
       orderBy: { createdAt: "desc" },
       include: { items: true },
@@ -222,8 +223,8 @@ export const resolvers = {
   },
 
   async articles(args: { limit?: number; offset?: number }) {
-    return prisma.blogArticle.findMany({
-      where: { status: "published" } as Prisma.BlogArticleWhereInput,
+    return p.blogArticle.findMany({
+      where: { status: "published" } as any,
       take: args.limit || 10,
       skip: args.offset || 0,
       orderBy: { createdAt: "desc" },
@@ -231,16 +232,16 @@ export const resolvers = {
   },
 
   async article(args: { slug: string }) {
-    return prisma.blogArticle.findUnique({ where: { slug: args.slug } })
+    return p.blogArticle.findUnique({ where: { slug: args.slug } })
   },
 
   async dashboardStats() {
     const [totalProducts, totalOrders, totalUsers, orders] =
       await Promise.all([
-        prisma.product.count({ where: { status: "published" } as Prisma.ProductWhereInput }),
-        prisma.order.count(),
-        prisma.user.count(),
-        prisma.order.findMany({
+        p.product.count({ where: { status: "published" } as any }),
+        p.order.count(),
+        p.user.count(),
+        p.order.findMany({
           select: { total: true, status: true, createdAt: true },
         }),
       ])
@@ -267,7 +268,7 @@ export const resolvers = {
   },
 
   async search(args: { query: string }) {
-    return prisma.product.findMany({
+    return p.product.findMany({
       where: {
         status: "published",
         OR: [
@@ -275,7 +276,7 @@ export const resolvers = {
           { description: { contains: args.query } },
           { tags: { has: args.query } },
         ],
-      } as Prisma.ProductWhereInput,
+      } as any,
       take: 20,
       include: { categoryRel: true },
     })

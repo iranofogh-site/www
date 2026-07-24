@@ -93,41 +93,47 @@ export function generateProductMetadata(product: {
   category?: string
   brand?: string
   price?: number
+  oldPrice?: number
+  saleEndsAt?: string
+  stock?: number
 }): Metadata {
+  const fullTitle = `${product.name} | ${SITE_NAME}`
+  const url = `${SITE_URL}/products/${product.slug}`
+  const image = product.image
+    ? product.image.startsWith("http")
+      ? product.image
+      : `${SITE_URL}${product.image}`
+    : `${SITE_URL}/images/hero-projector.png`
   return {
-    title: `${product.name} | ${SITE_NAME}`,
+    title: fullTitle,
     description: product.shortDesc || `خرید ${product.name} با بهترین قیمت و گارانتی معتبر از ایران افق`,
     metadataBase: new URL(SITE_URL),
     alternates: {
-      canonical: `${SITE_URL}/products/${product.slug}`,
+      canonical: url,
     },
     openGraph: {
-      title: `${product.name} | ${SITE_NAME}`,
+      title: fullTitle,
       description: product.shortDesc,
-      url: `${SITE_URL}/products/${product.slug}`,
+      url,
       siteName: SITE_NAME,
       type: "website",
       locale: "fa_IR",
-      images: product.image
-        ? [
-            {
-              url: product.image.startsWith("http") ? product.image : `${SITE_URL}${product.image}`,
-              width: 1200,
-              height: 630,
-              alt: product.name,
-            },
-          ]
-        : [],
+      images: [
+        {
+          url: image,
+          width: 1200,
+          height: 630,
+          alt: product.name,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       site: "@iranofogh",
       creator: "@iranofogh",
-      title: `${product.name} | ${SITE_NAME}`,
+      title: fullTitle,
       description: product.shortDesc,
-      images: product.image
-        ? [product.image.startsWith("http") ? product.image : `${SITE_URL}${product.image}`]
-        : [],
+      images: [image],
     },
     robots: {
       index: true,
@@ -143,7 +149,10 @@ export function generateProductMetadata(product: {
       "product:brand": product.brand || SITE_NAME,
       "product:category": product.category || "",
       "product:price": product.price?.toString() || "",
-      "product:availability": "in stock",
+      "product:availability": (product.stock ?? 0) > 0 ? "in stock" : "out of stock",
+      ...(product.oldPrice && product.oldPrice > (product.price ?? 0)
+        ? { "product:price:validuntil": product.saleEndsAt || new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString() }
+        : {}),
     },
   }
 }
@@ -154,8 +163,10 @@ export function generateBlogMetadata(article: {
   image?: string
   slug: string
   publishedAt?: string
+  updatedAt?: string
   author?: string
   category?: string
+  readTime?: string
 }): Metadata {
   return generatePageMetadata({
     title: article.title,
@@ -166,7 +177,7 @@ export function generateBlogMetadata(article: {
     type: "article",
     publishedTime: article.publishedAt,
     author: article.author || SITE_NAME,
-    keywords: [article.category || "", "وبلاگ", "مقاله"].filter(Boolean),
+    keywords: [article.category || "", "وبلاگ", "مقاله", article.readTime ? `${article.readTime} دقیقه مطالعه` : ""].filter(Boolean),
   })
 }
 

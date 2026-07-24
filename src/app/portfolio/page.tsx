@@ -3,7 +3,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { portfolioItems } from "@/data/portfolio"
 import { Icon } from "@/components/icon"
-import { MapPin, Calendar, ArrowLeft } from "lucide-react"
+import { MapPin, Calendar, ArrowLeft, Star } from "lucide-react"
 
 export const metadata: Metadata = {
   title: "نمونه کارها | ایران افق",
@@ -88,17 +88,16 @@ export default function PortfolioPage() {
                   <Icon name="UserRound" size={14} />
                   <span>تکنسین فنی: {item.technician}</span>
                 </div>
-                {/* Tags */}
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {item.tags.slice(0, 3).map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-md bg-muted px-2 py-0.5 text-xs text-muted-foreground"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+
+                <div className="mt-4 flex items-center justify-between">
+                  <Link
+                    href={`/portfolio/${item.slug}/comments`}
+                    className="text-xs text-primary hover:underline"
+                  >
+                    {String((item as any).comments?.length ?? 0)} نظر
+                  </Link>
                 </div>
+
                 <div className="mt-4 flex items-center gap-1 text-sm font-medium text-primary">
                   مشاهده جزئیات
                   <ArrowLeft className="size-4" />
