@@ -1,8 +1,12 @@
 import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
+import { requireAdminAuth } from "@/lib/admin-auth"
 
 // GET /api/admin/coupons — List all coupons
 export async function GET(request: Request) {
+  const adminAuth = requireAdminAuth(request)
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const { searchParams } = new URL(request.url)
     const page = Math.max(1, parseInt(searchParams.get("page") ?? "1"))
@@ -36,6 +40,9 @@ export async function GET(request: Request) {
 
 // POST /api/admin/coupons — Create coupon
 export async function POST(request: Request) {
+  const adminAuth = requireAdminAuth(request, "discounts.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const body = await request.json()
     const { code, type, value, minAmount, maxUses, perUser, startDate, endDate, isActive } = body

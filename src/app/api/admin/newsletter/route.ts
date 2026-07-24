@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { writeFile, readFile } from "fs/promises"
 import path from "path"
+import { requireAdminAuth } from "@/lib/admin-auth"
 
 const DATA_FILE = path.join(process.cwd(), "data", "newsletter-subscribers.json")
 
@@ -26,7 +27,10 @@ async function writeSubs(subs: Subscriber[]) {
   await writeFile(DATA_FILE, JSON.stringify(subs, null, 2))
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  const adminAuth = requireAdminAuth(request)
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const subs = await readSubs()
     const active = subs.filter((s) => s.status === "active")
@@ -37,6 +41,9 @@ export async function GET() {
 }
 
 export async function PATCH(request: Request) {
+  const adminAuth = requireAdminAuth(request, "content.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const { id, status } = await request.json()
     if (!id || !status) {
@@ -55,6 +62,9 @@ export async function PATCH(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+  const adminAuth = requireAdminAuth(request, "content.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const { id } = await request.json()
     if (!id) return NextResponse.json({ error: "شناسه الزامی است" }, { status: 400 })

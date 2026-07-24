@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { writeFile, readFile } from "fs/promises"
 import path from "path"
+import { requireAdminAuth } from "@/lib/admin-auth"
 
 const DATA_FILE = path.join(process.cwd(), "data", "contact-messages.json")
 
@@ -31,6 +32,9 @@ async function writeMessages(messages: ContactMessage[]) {
 
 // GET: List contact messages
 export async function GET(request: Request) {
+  const adminAuth = requireAdminAuth(request)
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const { searchParams } = new URL(request.url)
     const filter = searchParams.get("filter") // "read", "unread", "all"
@@ -49,6 +53,9 @@ export async function GET(request: Request) {
 
 // PATCH: Mark as read or update
 export async function PATCH(request: Request) {
+  const adminAuth = requireAdminAuth(request, "content.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const body = await request.json()
     const { id, read, reply } = body
@@ -79,6 +86,9 @@ export async function PATCH(request: Request) {
 
 // DELETE: Delete a message
 export async function DELETE(request: Request) {
+  const adminAuth = requireAdminAuth(request, "content.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const { id } = await request.json()
     if (!id) {

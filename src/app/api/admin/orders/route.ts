@@ -5,10 +5,14 @@ import {
   createOrder,
   seedFromStatic,
 } from "@/lib/orders-store"
+import { requireAdminAuth } from "@/lib/admin-auth"
 
 seedFromStatic()
 
 export async function GET(request: Request) {
+  const adminAuth = requireAdminAuth(request)
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const { searchParams } = new URL(request.url)
     const status = searchParams.get("status")
@@ -38,6 +42,9 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const adminAuth = requireAdminAuth(request, "orders.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const body = await request.json()
 

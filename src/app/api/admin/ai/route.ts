@@ -1,9 +1,13 @@
 import { NextRequest, NextResponse } from "next/server"
+import { requireAdminAuth } from "@/lib/admin-auth"
 
 const AI_API_URL = process.env.AI_API_URL || "https://iranofogh.site/api/v1/ai"
 const AI_API_KEY = process.env.AI_API_KEY || ""
 
 export async function POST(request: NextRequest) {
+  const adminAuth = requireAdminAuth(request, "settings.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const body = await request.json()
     const { action, messages, productId, type, topic, title, keywords, tone } = body

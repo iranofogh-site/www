@@ -5,10 +5,14 @@ import {
 } from "@/lib/fallback-store"
 import { syncRecordToSupabase, syncAllUnsynced } from "@/lib/supabase-sync"
 import { startAutoSync } from "@/lib/auto-sync"
+import { requireAdminAuth } from "@/lib/admin-auth"
 
 startAutoSync()
 
-export async function GET() {
+export async function GET(request: Request) {
+  const adminAuth = requireAdminAuth(request)
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const resources = ["orders", "products"]
     const result: { resource: string; unsynced: number; items: unknown[] }[] = []
@@ -24,6 +28,9 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const adminAuth = requireAdminAuth(request, "settings.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const body = await request.json()
     const resource = String(body.resource || "")

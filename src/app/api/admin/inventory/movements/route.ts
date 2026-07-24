@@ -4,10 +4,14 @@ import {
   listMovements,
   type MovementType,
 } from "@/lib/inventory"
+import { requireAdminAuth } from "@/lib/admin-auth"
 
 const VALID_TYPES: MovementType[] = ["in", "out", "return", "waste", "adjust"]
 
 export async function GET(request: Request) {
+  const adminAuth = requireAdminAuth(request)
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const { searchParams } = new URL(request.url)
     const productId = searchParams.get("productId") || undefined
@@ -35,6 +39,9 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const adminAuth = requireAdminAuth(request, "products.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const body = await request.json()
     const { productId, type, quantity, newStock, reference, note } = body

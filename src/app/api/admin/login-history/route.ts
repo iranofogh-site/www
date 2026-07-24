@@ -1,8 +1,12 @@
 import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { getServerUser } from "@/lib/auth-api"
+import { requireAdminAuth } from "@/lib/admin-auth"
 
 export async function GET(req: Request) {
+  const adminAuth = requireAdminAuth(req)
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   const user = await getServerUser()
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
 

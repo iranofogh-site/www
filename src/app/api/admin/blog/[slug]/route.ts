@@ -4,6 +4,7 @@ import { blogArticles } from "@/data/blog"
 import fs from "fs"
 import path from "path"
 import { fileURLToPath } from "url"
+import { requireAdminAuth } from "@/lib/admin-auth"
 
 interface Params { params: Promise<{ slug: string }> }
 
@@ -39,7 +40,10 @@ function updateStaticArticle(slug: string, updates: Record<string, unknown>) {
   return null
 }
 
-export async function GET(_request: Request, { params }: Params) {
+export async function GET(request: Request, { params }: Params) {
+  const adminAuth = requireAdminAuth(request)
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const { slug } = await params
 
@@ -59,6 +63,9 @@ export async function GET(_request: Request, { params }: Params) {
 }
 
 export async function PUT(request: Request, { params }: Params) {
+  const adminAuth = requireAdminAuth(request, "content.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const { slug } = await params
     const body = await request.json()
@@ -97,7 +104,10 @@ export async function PUT(request: Request, { params }: Params) {
   }
 }
 
-export async function DELETE(_request: Request, { params }: Params) {
+export async function DELETE(request: Request, { params }: Params) {
+  const adminAuth = requireAdminAuth(request, "content.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const { slug } = await params
 

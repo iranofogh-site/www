@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { createAdminClient } from "@/lib/supabase/admin"
+import { requireAdminAuth } from "@/lib/admin-auth"
 
 const DEFAULTS: Record<string, string> = {
   "site.title": "ایران افق | Iran Ofogh | ویدئو پروژکتور و دوربین مداربسته با گارانتی",
@@ -25,7 +26,10 @@ async function trySupabaseUpsert(items: Record<string, string>) {
   return !error ? rows.length : 0
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  const adminAuth = requireAdminAuth(request)
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const supabaseContent = await trySupabaseGet()
     if (supabaseContent && Object.keys(supabaseContent).length > 0) {
@@ -38,6 +42,9 @@ export async function GET() {
 }
 
 export async function PUT(request: Request) {
+  const adminAuth = requireAdminAuth(request, "content.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const body = await request.json()
     if (!body || typeof body !== "object" || Array.isArray(body)) {

@@ -1,3 +1,4 @@
+import { requireAdminAuth } from "@/lib/admin-auth"
 // ─── Admin: Search Management API ──────────────────────────────────
 // Reports Elasticsearch status. Elasticsearch is optional for a
 // medium-sized store (search uses the in-memory searchService), so when
@@ -8,7 +9,10 @@ import { getEsClient } from "@/lib/elasticsearch"
 import { fullReindex } from "@/lib/search-indexer"
 
 // GET /api/admin/search - ES cluster health & index stats
-export async function GET() {
+export async function GET(request: Request) {
+  const adminAuth = requireAdminAuth(request)
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const es = getEsClient()
     const [health, stats] = await Promise.all([
@@ -42,7 +46,10 @@ export async function GET() {
 }
 
 // POST /api/admin/search - Trigger full reindex
-export async function POST() {
+export async function POST(request: Request) {
+  const adminAuth = requireAdminAuth(request, "settings.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const result = await fullReindex()
     return NextResponse.json({

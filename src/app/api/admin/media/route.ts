@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import { writeFile, mkdir, unlink, readFile } from "fs/promises"
 import { existsSync } from "fs"
 import path from "path"
+import { requireAdminAuth } from "@/lib/admin-auth"
 
 const MEDIA_DIR = path.join(process.cwd(), "public", "uploads")
 const METADATA_FILE = path.join(process.cwd(), "data", "media-metadata.json")
@@ -41,7 +42,10 @@ async function writeMetadata(items: MediaItem[]) {
 }
 
 // GET: List all media files
-export async function GET() {
+export async function GET(request: Request) {
+  const adminAuth = requireAdminAuth(request)
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const items = await readMetadata()
     return NextResponse.json({ items })
@@ -53,6 +57,9 @@ export async function GET() {
 
 // POST: Upload new media file
 export async function POST(request: Request) {
+  const adminAuth = requireAdminAuth(request, "content.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const formData = await request.formData()
     const file = formData.get("file") as File | null
@@ -129,6 +136,9 @@ export async function POST(request: Request) {
 
 // DELETE: Remove a media file
 export async function DELETE(request: Request) {
+  const adminAuth = requireAdminAuth(request, "content.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const { id } = await request.json()
     if (!id) {
@@ -161,6 +171,9 @@ export async function DELETE(request: Request) {
 
 // PATCH: Update media metadata
 export async function PATCH(request: Request) {
+  const adminAuth = requireAdminAuth(request, "content.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const body = await request.json()
     const { id, alt, category } = body

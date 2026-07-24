@@ -1,8 +1,12 @@
 import { NextResponse } from "next/server"
 import { createAdminClient } from "@/lib/supabase/admin"
 import { products as seedData } from "@/data/products"
+import { requireAdminAuth } from "@/lib/admin-auth"
 
-export async function POST() {
+export async function POST(request: Request) {
+  const adminAuth = requireAdminAuth(request, "settings.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const supabase = createAdminClient()
     if (!supabase) {
