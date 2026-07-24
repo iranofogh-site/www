@@ -6,6 +6,7 @@ export function OrganizationSchema() {
     alternateName: "Iran Ofogh",
     url: "https://iranofogh.site",
     logo: "https://iranofogh.site/logo.svg",
+    image: "https://iranofogh.site/logo.svg",
     description: "فروشگاه تخصصی ویدئو پروژکتور، دوربین مداربسته، برق خورشیدی و قطعات کامپیوتر",
     foundingDate: "1388",
     founders: [
@@ -202,7 +203,8 @@ export function AboutPageSchema() {
 }
 
 export function ProductSchema({ product }: { product: any }) {
-  const data = {
+  const hasDiscount = typeof product.oldPrice === "number" && product.oldPrice > product.price
+  const data: any = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
@@ -223,33 +225,34 @@ export function ProductSchema({ product }: { product: any }) {
       url: `https://iranofogh.site/products/${product.slug}`,
       priceCurrency: "IRR",
       price: product.price,
-      priceValidUntil: product.saleEndsAt || new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString(),
       availability:
         (product.stock ?? 0) > 0
           ? "https://schema.org/InStock"
           : "https://schema.org/OutOfStock",
       itemCondition: "https://schema.org/NewCondition",
       seller: { "@type": "Organization", name: "ایران افق | Iran Ofogh" },
-      ...((product.oldPrice && product.oldPrice > product.price) ? {
-        priceValidUntil: product.saleEndsAt || undefined,
-        hasMerchantReturnPolicy: {
-          "@type": "MerchantReturnPolicy",
-          applicableCountry: "IR",
-          returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-          merchantReturnDays: 7,
-          returnMethod: "https://schema.org/ReturnByMail",
-          returnFees: "https://schema.org/FreeReturn",
-        },
-        shippingDetails: {
-          "@type": "OfferShippingDetails",
-          deliveryTime: {
-            "@type": "ShippingDeliveryTime",
-            handlingTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 2, unitCode: "DAY" },
-            transitTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 5, unitCode: "DAY" },
-          },
-          shippingDestination: { "@type": "DefinedRegion", addressCountry: "IR" },
-        },
-      } : {}),
+      ...(hasDiscount
+        ? {
+            priceValidUntil: product.saleEndsAt || new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString(),
+          }
+        : {}),
+    },
+    hasMerchantReturnPolicy: {
+      "@type": "MerchantReturnPolicy",
+      applicableCountry: "IR",
+      returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+      merchantReturnDays: 7,
+      returnMethod: "https://schema.org/ReturnByMail",
+      returnFees: "https://schema.org/FreeReturn",
+    },
+    shippingDetails: {
+      "@type": "OfferShippingDetails",
+      deliveryTime: {
+        "@type": "ShippingDeliveryTime",
+        handlingTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 2, unitCode: "DAY" },
+        transitTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 5, unitCode: "DAY" },
+      },
+      shippingDestination: { "@type": "DefinedRegion", addressCountry: "IR" },
     },
     aggregateRating: product.rating
       ? {
@@ -273,6 +276,44 @@ export function ProductSchema({ product }: { product: any }) {
           datePublished: r.createdAt,
         }))
       : undefined,
+  }
+
+  if (product.categoryId || product.googleProductType) {
+    data.category = [
+      ...(Array.isArray(product.category) ? product.category : [product.category].filter(Boolean)),
+      {
+        "@type": "CategoryCode",
+        inCodeSet: "https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt",
+        codeValue: product.googleProductType || product.categoryId || product.category,
+      },
+    ]
+  }
+
+  if (product.variants?.length) {
+    data["@type"] = "ProductGroup"
+    data.hasVariant = product.variants.map((v: any) => ({
+      "@type": "Product",
+      name: v.name || product.name,
+      sku: v.sku || v.id,
+      image: v.image
+        ? v.image.startsWith("http")
+          ? v.image
+          : `https://iranofogh.site${v.image}`
+        : product.image,
+      offers: {
+        "@type": "Offer",
+        url: `https://iranofogh.site/products/${product.slug}`,
+        priceCurrency: "IRR",
+        price: v.price ?? product.price,
+        availability:
+          (v.stock ?? product.stock ?? 0) > 0
+            ? "https://schema.org/InStock"
+            : "https://schema.org/OutOfStock",
+        itemCondition: "https://schema.org/NewCondition",
+        seller: { "@type": "Organization", name: "ایران افق | Iran Ofogh" },
+      },
+    }))
+    delete data.offers
   }
 
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
@@ -340,6 +381,7 @@ export function BlogPostingSchema({
     author?: string
     category?: string
     content?: string
+    readTime?: string
   }
 }) {
   const data = {
@@ -366,7 +408,89 @@ export function BlogPostingSchema({
     },
     mainEntityOfPage: { "@type": "WebPage", "@id": `https://iranofogh.site/blog/${article.slug}` },
     articleSection: article.category || "عمومی",
+    inLanguage: "fa-IR",
+    ...(article.readTime ? { timeRequired: article.readTime } : {}),
     ...(article.content ? { articleBody: article.content } : {}),
+  }
+
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
+}
+
+export function ArticleSchema({
+  title,
+  excerpt,
+  image,
+  slug,
+  publishedAt,
+  updatedAt,
+  author,
+  category,
+  content,
+  readTime,
+}: {
+  title: string
+  excerpt?: string
+  image?: string
+  slug: string
+  publishedAt?: string
+  updatedAt?: string
+  author?: string
+  category?: string
+  content?: string
+  readTime?: string
+}) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description: excerpt || title,
+    image: image
+      ? image.startsWith("http")
+        ? image
+        : `https://iranofogh.site${image}`
+      : undefined,
+    url: `https://iranofogh.site${slug}`,
+    datePublished: publishedAt || new Date().toISOString(),
+    dateModified: updatedAt || publishedAt || new Date().toISOString(),
+    author: {
+      "@type": "Person",
+      name: author || "تیم ایران افق",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "ایران افق | Iran Ofogh",
+      logo: { "@type": "ImageObject", url: "https://iranofogh.site/logo.svg" },
+    },
+    mainEntityOfPage: { "@type": "WebPage", "@id": `https://iranofogh.site${slug}` },
+    articleSection: category || "عمومی",
+    inLanguage: "fa-IR",
+    ...(readTime ? { timeRequired: readTime } : {}),
+    ...(content ? { articleBody: content } : {}),
+  }
+
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
+}
+
+export function HowToSchema({
+  name,
+  description,
+  steps,
+}: {
+  name: string
+  description?: string
+  steps: { name: string; text: string }[]
+}) {
+  const data: any = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name,
+    description: description || name,
+    step: steps.map((s, i) => ({
+      "@type": "HowToStep",
+      position: i + 1,
+      name: s.name,
+      text: s.text,
+    })),
   }
 
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
