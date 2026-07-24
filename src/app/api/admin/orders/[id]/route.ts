@@ -1,10 +1,14 @@
 import { NextResponse } from "next/server"
 import { createAdminClient } from "@/lib/supabase/admin"
 import { getOrderById, updateOrder, deleteOrder } from "@/lib/orders-store"
+import { requireAdminAuth } from "@/lib/admin-auth"
 
 interface Params { params: Promise<{ id: string }> }
 
-export async function GET(_request: Request, { params }: Params) {
+export async function GET(request: Request, { params }: Params) {
+  const adminAuth = requireAdminAuth(request)
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const { id } = await params
 
@@ -32,6 +36,9 @@ export async function GET(_request: Request, { params }: Params) {
 }
 
 export async function PUT(request: Request, { params }: Params) {
+  const adminAuth = requireAdminAuth(request, "orders.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const { id } = await params
     const body = await request.json()
@@ -70,7 +77,10 @@ export async function PUT(request: Request, { params }: Params) {
   }
 }
 
-export async function DELETE(_request: Request, { params }: Params) {
+export async function DELETE(request: Request, { params }: Params) {
+  const adminAuth = requireAdminAuth(request, "orders.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const { id } = await params
 

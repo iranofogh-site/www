@@ -5,6 +5,7 @@ import fs from "fs"
 import path from "path"
 import { fileURLToPath } from "url"
 import * as XLSX from "xlsx"
+import { requireAdminAuth } from "@/lib/admin-auth"
 
 export const runtime = "nodejs"
 
@@ -28,6 +29,9 @@ function slugify(title: string): string {
 }
 
 export async function POST(request: Request) {
+  const adminAuth = requireAdminAuth(request, "content.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const formData = await request.formData()
     const file = formData.get("file") as File | null

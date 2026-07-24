@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { writeFile, readFile } from "fs/promises"
 import path from "path"
+import { requireAdminAuth } from "@/lib/admin-auth"
 
 const DATA_FILE = path.join(process.cwd(), "data", "sliders.json")
 
@@ -30,7 +31,10 @@ async function writeSlides(slides: SliderItem[]) {
 }
 
 // GET: List all slides
-export async function GET() {
+export async function GET(request: Request) {
+  const adminAuth = requireAdminAuth(request)
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const slides = await readSlides()
     return NextResponse.json({ slides })
@@ -42,6 +46,9 @@ export async function GET() {
 
 // POST: Create new slide
 export async function POST(request: Request) {
+  const adminAuth = requireAdminAuth(request, "content.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const body = await request.json()
     const { title, subtitle, imageUrl, link, btnText } = body
@@ -75,6 +82,9 @@ export async function POST(request: Request) {
 
 // PUT: Update slide
 export async function PUT(request: Request) {
+  const adminAuth = requireAdminAuth(request, "content.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const body = await request.json()
     const slides = await readSlides()
@@ -117,6 +127,9 @@ export async function PUT(request: Request) {
 
 // DELETE: Remove a slide
 export async function DELETE(request: Request) {
+  const adminAuth = requireAdminAuth(request, "content.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const { id } = await request.json()
     if (!id) {

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { createAdminClient } from "@/lib/supabase/admin"
+import { requireAdminAuth } from "@/lib/admin-auth"
 
 async function findDiscount(id: string) {
   const supabase = createAdminClient()
@@ -24,7 +25,10 @@ async function deleteDiscountSupabase(id: string) {
   return !error
 }
 
-export async function GET(_request: Request, { params }: { params: { id: string } }) {
+export async function GET(request: Request, { params }: { params: { id: string } }) {
+  const adminAuth = requireAdminAuth(request)
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   const id = decodeURIComponent(params.id)
   const item = await findDiscount(id)
   if (!item) return NextResponse.json({ error: "تخفیف یافت نشد" }, { status: 404 })
@@ -32,6 +36,9 @@ export async function GET(_request: Request, { params }: { params: { id: string 
 }
 
 export async function PUT(request: Request, { params }: { params: { id: string } }) {
+  const adminAuth = requireAdminAuth(request, "discounts.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   const id = decodeURIComponent(params.id)
   try {
     const body = await request.json()
@@ -43,7 +50,10 @@ export async function PUT(request: Request, { params }: { params: { id: string }
   }
 }
 
-export async function DELETE(_request: Request, { params }: { params: { id: string } }) {
+export async function DELETE(request: Request, { params }: { params: { id: string } }) {
+  const adminAuth = requireAdminAuth(request, "discounts.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   const id = decodeURIComponent(params.id)
   const ok = await deleteDiscountSupabase(id)
   if (ok) return NextResponse.json({ success: true })

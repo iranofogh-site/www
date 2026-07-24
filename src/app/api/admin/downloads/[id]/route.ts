@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import { createAdminClient } from "@/lib/supabase/admin"
 import { blogArticles } from "@/data/blog"
 import type { BlogArticle } from "@/data/blog"
+import { requireAdminAuth } from "@/lib/admin-auth"
 
 function toDownload(article: Record<string, unknown>) {
   return {
@@ -18,7 +19,10 @@ function toDownload(article: Record<string, unknown>) {
   }
 }
 
-export async function GET(_request: Request, { params }: { params: { id: string } }) {
+export async function GET(request: Request, { params }: { params: { id: string } }) {
+  const adminAuth = requireAdminAuth(request)
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   const id = decodeURIComponent(params.id)
   const local = blogArticles.find((a: BlogArticle) => a.id === id || a.slug === id)
   if (local) return NextResponse.json({ download: toDownload(local as any) })
@@ -32,6 +36,9 @@ export async function GET(_request: Request, { params }: { params: { id: string 
 }
 
 export async function PUT(request: Request, { params }: { params: { id: string } }) {
+  const adminAuth = requireAdminAuth(request, "content.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   const id = decodeURIComponent(params.id)
   try {
     const body = await request.json()
@@ -53,7 +60,10 @@ export async function PUT(request: Request, { params }: { params: { id: string }
   }
 }
 
-export async function DELETE(_request: Request, { params }: { params: { id: string } }) {
+export async function DELETE(request: Request, { params }: { params: { id: string } }) {
+  const adminAuth = requireAdminAuth(request, "content.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   const id = decodeURIComponent(params.id)
   try {
     const supabase = createAdminClient()

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import fs from "fs"
 import path from "path"
+import { requireAdminAuth } from "@/lib/admin-auth"
 
 const CACHE_DIRS = [
   { key: "next", label: "کش Next.js", dir: ".next/cache" },
@@ -17,7 +18,10 @@ const DEFAULT = {
   excludeUrls: [] as string[],
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  const adminAuth = requireAdminAuth(request)
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   const cacheStatus = CACHE_DIRS.map((c) => {
     const fullPath = path.join(/* turbopackIgnore: true */ process.cwd(), c.dir)
     let size = 0
@@ -53,6 +57,9 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const adminAuth = requireAdminAuth(request, "settings.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const { searchParams } = new URL(request.url)
     const action = searchParams.get("action") || "clear"
@@ -84,6 +91,9 @@ export async function POST(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+  const adminAuth = requireAdminAuth(request, "settings.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const { searchParams } = new URL(request.url)
     const key = searchParams.get("type") || searchParams.get("key")

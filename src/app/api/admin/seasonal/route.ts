@@ -1,8 +1,12 @@
 import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { getServerUser } from "@/lib/auth-api"
+import { requireAdminAuth } from "@/lib/admin-auth"
 
-export async function GET() {
+export async function GET(request: Request) {
+  const adminAuth = requireAdminAuth(request)
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   const user = await getServerUser()
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
 
@@ -11,6 +15,9 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  const adminAuth = requireAdminAuth(req, "content.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   const user = await getServerUser()
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
 
@@ -24,6 +31,9 @@ export async function POST(req: Request) {
 }
 
 export async function DELETE(req: Request) {
+  const adminAuth = requireAdminAuth(req, "content.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   const user = await getServerUser()
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
 

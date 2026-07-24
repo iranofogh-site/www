@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import { createAdminClient } from "@/lib/supabase/admin"
 import { blogArticles } from "@/data/blog"
 import type { BlogArticle } from "@/data/blog"
+import { requireAdminAuth } from "@/lib/admin-auth"
 
 async function trySupabaseList() {
   const supabase = createAdminClient()
@@ -34,7 +35,10 @@ function mapToDownload(article: Record<string, unknown>) {
   }
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  const adminAuth = requireAdminAuth(request)
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const supabaseItems = await trySupabaseList()
     if (supabaseItems) {
@@ -52,6 +56,9 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const adminAuth = requireAdminAuth(request, "content.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   try {
     const body = await request.json()
 

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { createAdminClient } from "@/lib/supabase/admin"
+import { requireAdminAuth } from "@/lib/admin-auth"
 
 async function findMethod(id: string) {
   const supabase = createAdminClient()
@@ -24,7 +25,10 @@ async function deleteMethodSupabase(id: string) {
   return !error
 }
 
-export async function GET(_request: Request, { params }: { params: { id: string } }) {
+export async function GET(request: Request, { params }: { params: { id: string } }) {
+  const adminAuth = requireAdminAuth(request)
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   const id = decodeURIComponent(params.id)
   const method = await findMethod(id)
   if (!method) return NextResponse.json({ error: "روش حمل یافت نشد" }, { status: 404 })
@@ -32,6 +36,9 @@ export async function GET(_request: Request, { params }: { params: { id: string 
 }
 
 export async function PUT(request: Request, { params }: { params: { id: string } }) {
+  const adminAuth = requireAdminAuth(request, "settings.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   const id = decodeURIComponent(params.id)
   try {
     const body = await request.json()
@@ -50,7 +57,10 @@ export async function PUT(request: Request, { params }: { params: { id: string }
   }
 }
 
-export async function DELETE(_request: Request, { params }: { params: { id: string } }) {
+export async function DELETE(request: Request, { params }: { params: { id: string } }) {
+  const adminAuth = requireAdminAuth(request, "settings.write")
+  if (adminAuth instanceof NextResponse) return adminAuth
+
   const id = decodeURIComponent(params.id)
   const ok = await deleteMethodSupabase(id)
   if (ok) return NextResponse.json({ success: true })
