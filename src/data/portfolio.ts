@@ -1,10 +1,3 @@
-export interface Comment {
-  author: string
-  date: string
-  rating?: number
-  text: string
-}
-
 export interface PortfolioItem {
   id: string
   slug: string
@@ -19,8 +12,6 @@ export interface PortfolioItem {
   images: string[]
   tags: string[]
   results: string[]
-  rating?: number
-  comments?: Comment[]
   testimonial?: {
     text: string
     author: string
@@ -57,11 +48,6 @@ export const portfolioItems: PortfolioItem[] = [
       "تصویر‌برداری شبانه با کیفیت بالا",
       "تحویل به‌موقع و آموزش کامل پرسنل",
     ],
-    rating: 4.8,
-    comments: [
-      { author: "مدیریت درمانگاه", date: "۱۴۰۳/۰۷/۱۰", rating: 5, text: "نصب تمیز و سریع بود، پشتیبانی عالی." },
-      { author: "مسئول فناوری", date: "۱۴۰۳/۰۷/۱۸", rating: 4.5, text: "کیفیت تصویر خوب، ولی آموزش بیشتر خواست." },
-    ],
   },
   {
     id: "p2",
@@ -88,11 +74,6 @@ export const portfolioItems: PortfolioItem[] = [
       "دسترسی امن از راه دور برای مدیریت",
       "مقاومت تجهیزات در برابر شرایط جوی",
       "رضایت کامل کارفرما",
-    ],
-    rating: 4.6,
-    comments: [
-      { author: "مدیریت مجموعه", date: "۱۴۰۳/۰۶/۲۲", rating: 5, text: "سیستم پایدار و بدون قطعی." },
-      { author: "کارشناس امور匯聚", date: "۱۴۰۳/۰۷/۰۵", rating: 4, text: "کیفیت تصویر در شب خوب بود." },
     ],
   },
   {
@@ -121,11 +102,6 @@ export const portfolioItems: PortfolioItem[] = [
       "اجرای ایمن و استاندارد",
       "رضایت کامل کارفرما",
     ],
-    rating: 4.7,
-    comments: [
-      { author: " مسئول سالن", date: "۱۴۰۳/۰۵/۳۰", rating: 4.5, text: "اجرای تمیز و مدیریت تمیز." },
-      { author: "پشتیبانی فنی", date: "۱۴۰۳/۰۶/۱۴", rating: 5, text: "پشتیبانیwlancer پاسخگو بود." },
-    ],
   },
   {
     id: "p4",
@@ -153,11 +129,6 @@ export const portfolioItems: PortfolioItem[] = [
       "ضبط هوشمند و صرفه‌جویی در حافظه",
       "اجرای تمیز و ایمن",
     ],
-    rating: 4.9,
-    comments: [
-      { author: "مدیر کافه", date: "۱۴۰۳/۰۷/۰۱", rating: 5, text: "دسترسی امن از موبایل عالی است." },
-      { author: "مشتری منظم", date: "۱۴۰۳/۰۷/۲۰", rating: 4.5, text: "حس امنیت بیشتر داشتم." },
-    ],
   },
   {
     id: "p5",
@@ -184,10 +155,6 @@ export const portfolioItems: PortfolioItem[] = [
       "امکان مشاهده از راه دور",
       "مقاوم در برابر شرایط جوی",
       "اجرای استاندارد و ایمن",
-    ],
-    rating: 4.5,
-    comments: [
-      { author: "کارفرما", date: "۱۴۰۳/۰۶/۰۹", rating: 4, text: "کابل‌کشی تمیز و حرفه‌ای بود." },
     ],
   },
 ]

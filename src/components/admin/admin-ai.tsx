@@ -125,7 +125,7 @@ function AIChatLayout({
                       setCopied(true)
                       setTimeout(() => setCopied(false), 1500)
                     }}
-                    className="absolute -right-8 top-2 rounded p-1 opacity-0 transition-opacity group-hover:opacity-100 hover:bg-slate-100"
+                    className="absolute -left-8 top-2 rounded p-1 opacity-0 transition-opacity group-hover:opacity-100 hover:bg-slate-100"
                   >
                     {copied ? <CheckCheck size={14} className="text-emerald-600" /> : <Copy size={14} className="text-slate-400" />}
                   </button>

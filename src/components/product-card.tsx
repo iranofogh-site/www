@@ -23,7 +23,7 @@ import { useCartStore } from "@/store/cart-store"
 import { useWishlistStore } from "@/store/wishlist-store"
 import { useRecentlyViewedStore } from "@/store/recently-viewed-store"
 import { useShallow } from "zustand/react/shallow"
-import { useRouter } from "next/navigation"
+import Link from "next/link"
 
 interface ProductCardProps {
   product: Product
@@ -45,7 +45,6 @@ export function ProductCard({ product, className, flashSale, priority, small }: 
 
   const discount = discountPercent(product.price, product.oldPrice)
   const outOfStock = product.stock <= 0
-  const router = useRouter()
   const { title, rest } = splitProductName(product.name)
 
   const handleBadgeClick = (e: React.MouseEvent) => {
@@ -54,20 +53,15 @@ export function ProductCard({ product, className, flashSale, priority, small }: 
   }
 
   React.useEffect(() => {
-    const name = product.name || "محصول"
-    const description = product.shortDesc || product.description || `${name} — فروشگاه ایران افق | Iran Ofogh`
-    const image = product.image
-      ? product.image.startsWith("http")
-        ? product.image
-        : `https://iranofogh.site${product.image}`
-      : undefined
-
-    const data: Record<string, any> = {
+    const data = {
       "@context": "https://schema.org",
       "@type": "Product",
-      name,
-      description,
+      name: product.name,
+      description: product.shortDesc,
+      image: product.image ? `https://iranofogh.site${product.image}` : undefined,
       sku: product.id,
+      brand: { "@type": "Brand", name: product.brand },
+      category: product.category,
       offers: {
         "@type": "Offer",
         url: `https://iranofogh.site/products/${product.slug}`,
@@ -76,31 +70,23 @@ export function ProductCard({ product, className, flashSale, priority, small }: 
         availability: product.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
         seller: { "@type": "Organization", name: "ایران افق | Iran Ofogh" },
       },
+      ...(product.rating
+        ? {
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: product.rating,
+              reviewCount: product.reviewCount ?? 0,
+              bestRating: 5,
+              worstRating: 1,
+            },
+          }
+        : {}),
     }
-    if (image) data.image = image
-    if (product.brand) data.brand = { "@type": "Brand", name: product.brand }
-    if (product.category) data.category = product.category
-    if (product.rating) {
-      data.aggregateRating = {
-        "@type": "AggregateRating",
-        ratingValue: product.rating,
-        reviewCount: product.reviewCount ?? 0,
-        bestRating: 5,
-        worstRating: 1,
-      }
-    }
-
-    Object.keys(data).forEach((key) => {
-      if (data[key] === undefined) delete data[key]
-    })
-
     const el = document.createElement("script")
     el.type = "application/ld+json"
     el.textContent = JSON.stringify(data)
     document.head.appendChild(el)
-    return () => {
-      document.head.removeChild(el ?? "")
-    }
+    return () => { document.head.removeChild(el) }
   }, [product.id])
 
   const handleAddToCart = (e: React.MouseEvent) => {
@@ -119,7 +105,9 @@ export function ProductCard({ product, className, flashSale, priority, small }: 
   }
 
   return (
-    <div
+    <Link
+      href={`/products/${product.slug}`}
+      className="block h-full w-[96%] mx-auto"
       onClick={() => {
         addRecentlyViewed({
           productId: product.id,
@@ -130,9 +118,7 @@ export function ProductCard({ product, className, flashSale, priority, small }: 
           price: product.price,
           oldPrice: product.oldPrice,
         })
-        router.push(`/products/${product.slug}`)
       }}
-      className="block h-full w-[96%] mx-auto"
     >
       <motion.div
         initial={{ opacity: 0, y: 12 }}
@@ -288,11 +274,13 @@ export function ProductCard({ product, className, flashSale, priority, small }: 
 
         {/* Price */}
         <div className="mt-1 flex flex-wrap items-end justify-center gap-x-2 gap-y-1">
-          <span
+          <Link
+            href={`/products/${product.slug}`}
+            onClick={(e) => e.stopPropagation()}
             className="inline-flex items-center rounded-xl border-2 border-blue-500 bg-blue-50 px-3 py-1.5 text-base font-extrabold text-rose-600 transition-all hover:translate-y-[-5px] hover:bg-blue-100 sm:text-lg"
           >
             {formatPrice(product.price)}
-          </span>
+          </Link>
           {product.oldPrice && product.oldPrice > product.price && (
             <span className="text-[11px] text-muted-foreground line-through sm:text-xs">
               {formatNumber(product.oldPrice)}
@@ -328,8 +316,8 @@ export function ProductCard({ product, className, flashSale, priority, small }: 
           {outOfStock ? "ناموجود" : "افزودن به سبد خرید"}
         </Button>
       </div>
-      </motion.div>
-    </div>
+    </motion.div>
+    </Link>
   )
 }
 

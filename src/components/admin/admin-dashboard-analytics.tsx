@@ -299,7 +299,7 @@ export function AdminDashboardAnalytics() {
                           className="h-full rounded-full bg-blue-500 transition-all"
                           style={{
                             width: `${
-                              data && data.overview.orderCount > 0
+                              data
                                 ? (s.count / data.overview.orderCount) * 100
                                 : 0
                             }%`,

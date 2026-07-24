@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server"
 import { createAdminClient } from "@/lib/supabase/admin"
-import { requireAdminAuth } from "@/lib/admin-auth"
 
 async function trySupabaseList() {
   const supabase = createAdminClient()
@@ -18,10 +17,7 @@ async function trySupabaseCreate(item: Record<string, unknown>) {
   return data
 }
 
-export async function GET(request: Request) {
-  const adminAuth = requireAdminAuth(request)
-  if (adminAuth instanceof NextResponse) return adminAuth
-
+export async function GET() {
   try {
     const supabaseItems = await trySupabaseList()
     if (supabaseItems) {
@@ -34,9 +30,6 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const adminAuth = requireAdminAuth(request, "settings.write")
-  if (adminAuth instanceof NextResponse) return adminAuth
-
   try {
     const body = await request.json()
 

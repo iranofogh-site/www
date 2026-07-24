@@ -70,7 +70,7 @@ export async function indexAllProducts(batchSize = 100): Promise<number> {
   while (true) {
     const products = await prisma.product.findMany({
       take: batchSize,
-      ...(cursor ? { cursor: { id: cursor } } : {}),
+      ...(cursor ? { skip: 1, cursor: { id: cursor } } : {}),
       orderBy: { id: "asc" },
       include: { categoryRel: true },
     })

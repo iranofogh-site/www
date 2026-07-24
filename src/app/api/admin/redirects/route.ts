@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server"
 import fs from "fs"
 import path from "path"
-import { requireAdminAuth } from "@/lib/admin-auth"
 
 const DATA_DIR = path.join(process.cwd(), "data")
 const FILE = path.join(DATA_DIR, "redirects.json")
@@ -22,17 +21,11 @@ function write(data: any[]) {
   fs.writeFileSync(FILE, JSON.stringify(data, null, 2), "utf-8")
 }
 
-export async function GET(request: Request) {
-  const adminAuth = requireAdminAuth(request)
-  if (adminAuth instanceof NextResponse) return adminAuth
-
+export async function GET() {
   return NextResponse.json({ redirects: read() })
 }
 
 export async function POST(request: Request) {
-  const adminAuth = requireAdminAuth(request, "settings.write")
-  if (adminAuth instanceof NextResponse) return adminAuth
-
   try {
     const body = await request.json()
     if (!body.from || !body.to) {
@@ -57,9 +50,6 @@ export async function POST(request: Request) {
 }
 
 export async function PUT(request: Request) {
-  const adminAuth = requireAdminAuth(request, "settings.write")
-  if (adminAuth instanceof NextResponse) return adminAuth
-
   try {
     const body = await request.json()
     const { searchParams } = new URL(request.url)
@@ -75,9 +65,6 @@ export async function PUT(request: Request) {
 }
 
 export async function DELETE(request: Request) {
-  const adminAuth = requireAdminAuth(request, "settings.write")
-  if (adminAuth instanceof NextResponse) return adminAuth
-
   try {
     const { searchParams } = new URL(request.url)
     const id = searchParams.get("id")

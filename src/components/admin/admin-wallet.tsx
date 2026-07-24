@@ -346,7 +346,7 @@ export function AdminWallet() {
                             {new Intl.DateTimeFormat("fa-IR", { dateStyle: "short", timeStyle: "short" }).format(new Date(tx.createdAt))}
                           </span>
                         </div>
-                        <div className="flex items-center gap-3 text-right">
+                        <div className="flex items-center gap-3 text-left">
                           <span className={`rounded px-2 py-0.5 text-[10px] ${ttype.color}`}>{ttype.label}</span>
                           <span className={`font-bold ${tx.amount >= 0 ? "text-emerald-600" : "text-rose-600"}`}>
                             {tx.amount >= 0 ? "+" : ""}{formatRial(tx.amount)}

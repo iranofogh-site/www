@@ -4,15 +4,12 @@ import { services } from "@/data/blog"
 import { companyInfo } from "@/data/site-data"
 import { Icon } from "@/components/icon"
 import { Check, ArrowLeft, Phone, MessageCircle, Clock } from "lucide-react"
-import { ServiceSchema, HowToSchema } from "@/components/seo/structured-data"
+import { ServiceSchema } from "@/components/seo/structured-data"
 
 export const metadata: Metadata = {
   title: "خدمات | ایران افق",
   description:
-    "خدمات تخصصی ایران افق شامل نصب و راه‌اندازی ویدئو پروژکتور، دوربین مداربسته، دوربین نظارتی اماکن ورزشی، برق خورشیدی و مشاوره رایگان در سراسر کشور.",
-  alternates: {
-    canonical: "https://iranofogh.site/services",
-  },
+    "خدمات تخصصی ایران افق شامل نصب و راه‌اندازی پروژکتور، دوربین مداربسته، برق خورشیدی و مشاوره رایگان در سراسر کشور.",
 }
 
 export default function ServicesPage() {
@@ -23,16 +20,6 @@ export default function ServicesPage() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Service Schema */}
         <ServiceSchema services={serviceList} />
-        <HowToSchema
-          name="دریافت خدمات ایران افق"
-          description="مراحل دریافت خدمات نصب، راه‌اندازی و مشاوره از ایران افق"
-          steps={[
-            { name: "انتخاب خدمت", text: "خدمات موردنظر را از لیست خدمات انتخاب کنید." },
-            { name: "ثبت درخواست", text: "فرم درخواست خدمات را تکمیل کنید." },
-            { name: "مشاوره", text: "کارشناسان با شما تماس گرفته و جزئیات را بررسی می‌کنند." },
-            { name: "اجرای خدمات", text: "تیم فنی در محل نصب و راه‌اندازی را انجام می‌دهد." },
-          ]}
-        />
 
         {/* Header */}
         <div className="mb-12 text-center">

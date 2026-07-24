@@ -1,11 +1,7 @@
 import { NextResponse } from "next/server"
 import { listUsers, setBanned } from "@/lib/local-users"
-import { requireAdminAuth } from "@/lib/admin-auth"
 
-export async function GET(request: Request) {
-  const adminAuth = requireAdminAuth(request)
-  if (adminAuth instanceof NextResponse) return adminAuth
-
+export async function GET() {
   try {
     const list = listUsers().map((u) => ({
       id: u.id,
@@ -28,9 +24,6 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const adminAuth = requireAdminAuth(request, "users.write")
-  if (adminAuth instanceof NextResponse) return adminAuth
-
   try {
     const body = await request.json()
     const { id, action, banned } = body

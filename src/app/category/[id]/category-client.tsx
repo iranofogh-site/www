@@ -79,7 +79,7 @@ export function CategoryPageClient({ id, cat }: CategoryPageClientProps) {
       <ScrollProgress />
       <main className="flex-1">
         {/* Hero */}
-        <section className="relative mt-0 flex min-h-[160px] flex-col justify-end overflow-hidden bg-black px-4 pt-0 pb-6 sm:min-h-[180px] sm:pb-8">
+        <section className="sticky top-0 z-30 mt-0 flex min-h-[200px] flex-col justify-end overflow-hidden bg-black px-4 pt-0 pb-28 sm:pt-0 sm:pb-36">
           {cat.image ? (
             <Image
               src={cat.image}
@@ -87,14 +87,13 @@ export function CategoryPageClient({ id, cat }: CategoryPageClientProps) {
               fill
               priority
               sizes="100vw"
-              quality={75}
               className="absolute inset-0 -z-10 object-cover object-right opacity-100"
             />
           ) : null}
           <div className="absolute inset-0 -z-10 bg-black/25" />
-          <div className="mx-auto flex max-w-full flex-col justify-center text-right">
-            <h1 className="text-2xl font-extrabold text-yellow-300 sm:text-3xl">{cat.name}</h1>
-            <p className="mt-1.5 text-sm text-white/80">{cat.description}</p>
+          <div className="mx-auto flex h-[222px] w-[1200px] max-w-full flex-col justify-center text-right">
+            <h1 className="text-3xl font-extrabold text-yellow-300 sm:text-4xl">{cat.name}</h1>
+            <p className="mt-[10px] text-base text-white/80">{cat.description}</p>
           </div>
         </section>
 

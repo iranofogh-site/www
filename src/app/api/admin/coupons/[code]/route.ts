@@ -1,11 +1,7 @@
 import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
-import { requireAdminAuth } from "@/lib/admin-auth"
 
-export async function GET(request: Request, { params }: { params: { code: string } }) {
-  const adminAuth = requireAdminAuth(request)
-  if (adminAuth instanceof NextResponse) return adminAuth
-
+export async function GET(_request: Request, { params }: { params: { code: string } }) {
   const code = decodeURIComponent(params.code).toUpperCase()
   const coupon = await prisma.coupon.findUnique({ where: { code } })
   if (!coupon) return NextResponse.json({ error: "کد تخفیف یافت نشد" }, { status: 404 })
@@ -13,9 +9,6 @@ export async function GET(request: Request, { params }: { params: { code: string
 }
 
 export async function PUT(request: Request, { params }: { params: { code: string } }) {
-  const adminAuth = requireAdminAuth(request, "discounts.write")
-  if (adminAuth instanceof NextResponse) return adminAuth
-
   const code = decodeURIComponent(params.code).toUpperCase()
   try {
     const body = await request.json()
@@ -38,10 +31,7 @@ export async function PUT(request: Request, { params }: { params: { code: string
   }
 }
 
-export async function DELETE(request: Request, { params }: { params: { code: string } }) {
-  const adminAuth = requireAdminAuth(request, "discounts.write")
-  if (adminAuth instanceof NextResponse) return adminAuth
-
+export async function DELETE(_request: Request, { params }: { params: { code: string } }) {
   const code = decodeURIComponent(params.code).toUpperCase()
   try {
     await prisma.coupon.delete({ where: { code } })

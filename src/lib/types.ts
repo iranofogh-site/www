@@ -48,8 +48,6 @@ export interface Product {
   specs: { label: string; value: string }[]
   tags: string[]
   image?: string // optional real product image path
-  images?: string[]
-  video?: string
   featured?: boolean
   bestSeller?: boolean
   isNew?: boolean

@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 const SITE_URL = "https://iranofogh.site"
 const SITE_NAME = "ایران افق | Iran Ofogh"
 const SITE_DESCRIPTION =
-  "مرجع تخصصی ویدئو پروژکتور در استان البرز | خرید ویدئو پروژکتور استوک و نو با گارانتی معتبر، دوربین مداربسته نظارتی و امنیتی، دوربین نظارتی اماکن ورزشی/آموزشی/اداری/صنعتی، برق خورشیدی، قطعات کامپیوتر | متخصص در دوربین IP و انتقال تصویر آنلاین | فروش، نصب، راه‌اندازی و پشتیبانی حرفه‌ای"
+  "فروشگاه تخصصی ایران افق | فروش ویدئو پروژکتور اپسون و اپتوما، دوربین مداربسته داهوا و هایک ویژن، برق خورشیدی، قطعات کامپیوتر با گارانتی معتبر، نصب حرفه‌ای و ارسال سریع به سراسر کشور"
 
 interface SeoPageParams {
   title: string
@@ -93,47 +93,41 @@ export function generateProductMetadata(product: {
   category?: string
   brand?: string
   price?: number
-  oldPrice?: number
-  saleEndsAt?: string
-  stock?: number
 }): Metadata {
-  const fullTitle = `${product.name} | ${SITE_NAME}`
-  const url = `${SITE_URL}/products/${product.slug}`
-  const image = product.image
-    ? product.image.startsWith("http")
-      ? product.image
-      : `${SITE_URL}${product.image}`
-    : `${SITE_URL}/images/hero-projector.png`
   return {
-    title: fullTitle,
+    title: `${product.name} | ${SITE_NAME}`,
     description: product.shortDesc || `خرید ${product.name} با بهترین قیمت و گارانتی معتبر از ایران افق`,
     metadataBase: new URL(SITE_URL),
     alternates: {
-      canonical: url,
+      canonical: `${SITE_URL}/products/${product.slug}`,
     },
     openGraph: {
-      title: fullTitle,
+      title: `${product.name} | ${SITE_NAME}`,
       description: product.shortDesc,
-      url,
+      url: `${SITE_URL}/products/${product.slug}`,
       siteName: SITE_NAME,
       type: "website",
       locale: "fa_IR",
-      images: [
-        {
-          url: image,
-          width: 1200,
-          height: 630,
-          alt: product.name,
-        },
-      ],
+      images: product.image
+        ? [
+            {
+              url: product.image.startsWith("http") ? product.image : `${SITE_URL}${product.image}`,
+              width: 1200,
+              height: 630,
+              alt: product.name,
+            },
+          ]
+        : [],
     },
     twitter: {
       card: "summary_large_image",
       site: "@iranofogh",
       creator: "@iranofogh",
-      title: fullTitle,
+      title: `${product.name} | ${SITE_NAME}`,
       description: product.shortDesc,
-      images: [image],
+      images: product.image
+        ? [product.image.startsWith("http") ? product.image : `${SITE_URL}${product.image}`]
+        : [],
     },
     robots: {
       index: true,
@@ -149,10 +143,7 @@ export function generateProductMetadata(product: {
       "product:brand": product.brand || SITE_NAME,
       "product:category": product.category || "",
       "product:price": product.price?.toString() || "",
-      "product:availability": (product.stock ?? 0) > 0 ? "in stock" : "out of stock",
-      ...(product.oldPrice && product.oldPrice > (product.price ?? 0)
-        ? { "product:price:validuntil": product.saleEndsAt || new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString() }
-        : {}),
+      "product:availability": "in stock",
     },
   }
 }
@@ -163,10 +154,8 @@ export function generateBlogMetadata(article: {
   image?: string
   slug: string
   publishedAt?: string
-  updatedAt?: string
   author?: string
   category?: string
-  readTime?: string
 }): Metadata {
   return generatePageMetadata({
     title: article.title,
@@ -177,7 +166,7 @@ export function generateBlogMetadata(article: {
     type: "article",
     publishedTime: article.publishedAt,
     author: article.author || SITE_NAME,
-    keywords: [article.category || "", "وبلاگ", "مقاله", article.readTime ? `${article.readTime} دقیقه مطالعه` : ""].filter(Boolean),
+    keywords: [article.category || "", "وبلاگ", "مقاله"].filter(Boolean),
   })
 }
 
@@ -199,18 +188,13 @@ export function generateServicesMetadata(): Metadata {
   return generatePageMetadata({
     title: "خدمات",
     description:
-      "خدمات تخصصی ایران افق شامل فروش، نصب، راه‌اندازی و پشتیبانی ویدئو پروژکتور، تجهیزات امنیتی، برق خورشیدی و قطعات کامپیوتر به صورت حرفه‌ای و با گارانتی معتبر.",
+      "خدمات تخصصی ایران افق شامل نصب و راه‌اندازی پروژکتور، دوربین مداربسته، برق خورشیدی و مشاوره رایگان در سراسر کشور.",
     slug: "services",
     keywords: [
+      "نصب پروژکتور",
+      "نصب دوربین مداربسته",
+      "مشاوره برق خورشیدی",
       "خدمات ایران افق",
-      "نصب ویدئو پروژکتور",
-      "نصب تجهیزات امنیتی",
-      "برق خورشیدی",
-      "پشتیبانی ویدئو پروژکتور",
-      "ویدئو پروژکتور استوک و نو با گارانتی",
-      "دوربین مداربسته نظارتی و امنیتی",
-      "متخصص دوربین IP آنلاین",
-      "قطعات کامپیوتر",
     ],
   })
 }
@@ -229,13 +213,12 @@ export function generateAboutMetadata(): Metadata {
   return generatePageMetadata({
     title: "درباره ما",
     description:
-      "معرفی مرجع تخصصی ویدئو پروژکتور در استان البرز — تجربه گسترده در فروش ویدئو پروژکتور استوک با گارانتی، دوربین نظارتی اماکن ورزشی، برق خورشیدی و قطعات کامپیوتر",
+      "معرفی فروشگاه تخصصی ایران افق — بیش از ۱۵ سال تجربه در فروش ویدئو پروژکتور، دوربین مداربسته، برق خورشیدی و قطعات کامپیوتر",
     slug: "about",
     keywords: [
       "درباره ایران افق",
-      "مرجع تخصصی ویدئو پروژکتور در استان البرز",
-      "مرجع تخصصی ویدئو پروژکتور",
-      "ویدئو پروژکتور استوک با گارانتی",
+      "فروشگاه تخصصی",
+      "تیم ایران افق",
     ],
   })
 }

@@ -247,7 +247,7 @@ export function AdminDownloads() {
                   <TableHead className="text-xs">نوع</TableHead>
                   <TableHead className="text-xs">حجم</TableHead>
                   <TableHead className="text-xs">دانلود</TableHead>
-                  <TableHead className="text-right text-xs">عملیات</TableHead>
+                  <TableHead className="text-left text-xs">عملیات</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -268,7 +268,7 @@ export function AdminDownloads() {
                       </TableCell>
                       <TableCell className="text-xs">{meta.fileSize || "-"}</TableCell>
                       <TableCell className="text-xs">{toPersianDigits(file.readTime || 0)} بار</TableCell>
-                      <TableCell className="text-right">
+                      <TableCell className="text-left">
                         <div className="flex items-center justify-end gap-1">
                           <Button
                             variant="ghost"

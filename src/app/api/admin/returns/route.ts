@@ -1,11 +1,7 @@
 import { NextResponse } from "next/server"
 import { db } from "@/lib/db"
-import { requireAdminAuth } from "@/lib/admin-auth"
 
-export async function GET(request: Request) {
-  const adminAuth = requireAdminAuth(request)
-  if (adminAuth instanceof NextResponse) return adminAuth
-
+export async function GET() {
   try {
     const returns = await db.returnRequest.findMany({
       include: { order: { include: { items: true } }, user: { select: { id: true, name: true, email: true } } },
@@ -18,9 +14,6 @@ export async function GET(request: Request) {
 }
 
 export async function PUT(request: Request) {
-  const adminAuth = requireAdminAuth(request, "orders.status")
-  if (adminAuth instanceof NextResponse) return adminAuth
-
   try {
     const body = await request.json()
     const { searchParams } = new URL(request.url)
@@ -42,9 +35,6 @@ export async function PUT(request: Request) {
 }
 
 export async function DELETE(request: Request) {
-  const adminAuth = requireAdminAuth(request, "orders.status")
-  if (adminAuth instanceof NextResponse) return adminAuth
-
   try {
     const { searchParams } = new URL(request.url)
     const id = searchParams.get("id")

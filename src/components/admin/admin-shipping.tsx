@@ -146,8 +146,8 @@ export function AdminShipping() {
             <TableHeader>
               <TableRow className="bg-slate-50/80">
                 <TableHead>روش ارسال</TableHead>
-                <TableHead className="text-right">هزینه (تومان)</TableHead>
-                <TableHead className="text-right hidden sm:table-cell">ارسال رایگان از</TableHead>
+                <TableHead className="text-left">هزینه (تومان)</TableHead>
+                <TableHead className="text-left hidden sm:table-cell">ارسال رایگان از</TableHead>
                 <TableHead className="hidden md:table-cell">زمان تخمینی</TableHead>
                 <TableHead className="text-center">ذخیره</TableHead>
                 <TableHead className="text-center">عملیات</TableHead>
@@ -176,7 +176,7 @@ export function AdminShipping() {
                         className="h-8 text-xs"
                       />
                     </TableCell>
-                    <TableCell className="text-right">
+                    <TableCell className="text-left">
                       <Input
                         type="number"
                         value={m.cost}
@@ -185,7 +185,7 @@ export function AdminShipping() {
                         dir="ltr"
                       />
                     </TableCell>
-                    <TableCell className="text-right hidden sm:table-cell">
+                    <TableCell className="text-left hidden sm:table-cell">
                       <Input
                         type="number"
                         value={m.freeThreshold}

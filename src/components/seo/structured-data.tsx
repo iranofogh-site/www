@@ -6,7 +6,6 @@ export function OrganizationSchema() {
     alternateName: "Iran Ofogh",
     url: "https://iranofogh.site",
     logo: "https://iranofogh.site/logo.svg",
-    image: "https://iranofogh.site/logo.svg",
     description: "فروشگاه تخصصی ویدئو پروژکتور، دوربین مداربسته، برق خورشیدی و قطعات کامپیوتر",
     foundingDate: "1388",
     founders: [
@@ -79,7 +78,7 @@ export function FaqSchema() {
       id: "f7",
       question: "آیا نصب و راه‌اندازی انجام می‌دهید؟",
       answer:
-         "بله، تیم فنی ایران افق | Iran Ofogh خدمات نصب و راه‌اندازی ویدئو پروژکتور، سیستم‌های مداربسته و کیت‌های برق خورشیدی را در سراسر کشور ارائه می‌دهد. برای کیت‌های خورشیدی نصب مشاوره رایگان ارائه می‌شود.",
+         "بله، تیم فنی ایران افق | Iran Ofogh خدمات نصب و راه‌اندازی پروژکتور، سیستم‌های مداربسته و کیت‌های برق خورشیدی را در سراسر کشور ارائه می‌دهد. برای کیت‌های خورشیدی نصب مشاوره رایگان ارائه می‌شود.",
     },
     {
       id: "f2",
@@ -107,7 +106,7 @@ export function FaqSchema() {
     },
     {
       id: "f6",
-      question: "تفاوت ویدئو پروژکتور اپسون و اپتوما چیست؟",
+      question: "تفاوت پروژکتور اپسون و اپتوما چیست؟",
       answer:
         "پروژکتورهای اپسون برای استفاده حرفه‌ای و تجاری با دوام بالا مناسب هستند. اپتوما کیفیت تصویری مشابه با قیمت مناسب‌تر ارائه می‌دهد. مشاوران ما بر اساس نیاز شما بهترین گزینه را پیشنهاد می‌دهند.",
     },
@@ -203,60 +202,54 @@ export function AboutPageSchema() {
 }
 
 export function ProductSchema({ product }: { product: any }) {
-  const name = product.name || "محصول"
-  const description = product.shortDesc || product.description || `${name} — فروشگاه ایران افق | Iran Ofogh`
-  const image = product.image
-    ? product.image.startsWith("http")
-      ? product.image
-      : `https://iranofogh.site${product.image}`
-    : undefined
-  const category = product.category || product.categoryId || product.googleProductType
-  const hasDiscount = typeof product.oldPrice === "number" && product.oldPrice > product.price
-  const data: any = {
+  const data = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name,
-    description,
-    ...(image ? { image } : {}),
+    name: product.name,
+    description: product.shortDesc,
+    image: product.image
+      ? product.image.startsWith("http")
+        ? product.image
+        : `https://iranofogh.site${product.image}`
+      : undefined,
     sku: product.id,
     mpn: product.mpn || product.id,
     brand: product.brand
       ? { "@type": "Brand", name: product.brand }
       : undefined,
-    category,
+    category: product.category,
     offers: {
       "@type": "Offer",
       url: `https://iranofogh.site/products/${product.slug}`,
       priceCurrency: "IRR",
       price: product.price,
+      priceValidUntil: product.saleEndsAt || new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString(),
       availability:
         (product.stock ?? 0) > 0
           ? "https://schema.org/InStock"
           : "https://schema.org/OutOfStock",
       itemCondition: "https://schema.org/NewCondition",
       seller: { "@type": "Organization", name: "ایران افق | Iran Ofogh" },
-      ...(hasDiscount
-        ? {
-            priceValidUntil: product.saleEndsAt || new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString(),
-          }
-        : {}),
-    },
-    hasMerchantReturnPolicy: {
-      "@type": "MerchantReturnPolicy",
-      applicableCountry: "IR",
-      returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-      merchantReturnDays: 7,
-      returnMethod: "https://schema.org/ReturnByMail",
-      returnFees: "https://schema.org/FreeReturn",
-    },
-    shippingDetails: {
-      "@type": "OfferShippingDetails",
-      deliveryTime: {
-        "@type": "ShippingDeliveryTime",
-        handlingTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 2, unitCode: "DAY" },
-        transitTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 5, unitCode: "DAY" },
-      },
-      shippingDestination: { "@type": "DefinedRegion", addressCountry: "IR" },
+      ...((product.oldPrice && product.oldPrice > product.price) ? {
+        priceValidUntil: product.saleEndsAt || undefined,
+        hasMerchantReturnPolicy: {
+          "@type": "MerchantReturnPolicy",
+          applicableCountry: "IR",
+          returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+          merchantReturnDays: 7,
+          returnMethod: "https://schema.org/ReturnByMail",
+          returnFees: "https://schema.org/FreeReturn",
+        },
+        shippingDetails: {
+          "@type": "OfferShippingDetails",
+          deliveryTime: {
+            "@type": "ShippingDeliveryTime",
+            handlingTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 2, unitCode: "DAY" },
+            transitTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 5, unitCode: "DAY" },
+          },
+          shippingDestination: { "@type": "DefinedRegion", addressCountry: "IR" },
+        },
+      } : {}),
     },
     aggregateRating: product.rating
       ? {
@@ -275,83 +268,12 @@ export function ProductSchema({ product }: { product: any }) {
             ratingValue: r.rating || 5,
             bestRating: 5,
           },
-          author: { "@type": "Person", name: r.author || (r.customerName || "کاربر") },
-          reviewBody: r.comment || r.body,
+          author: { "@type": "Person", name: r.author || "کاربر" },
+          reviewBody: r.comment,
           datePublished: r.createdAt,
         }))
       : undefined,
   }
-
-  if (category) {
-    data.category = [
-      ...(Array.isArray(product.category) ? product.category : [product.category].filter(Boolean)),
-      {
-        "@type": "CategoryCode",
-        inCodeSet: "https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt",
-        codeValue: product.googleProductType || product.categoryId || product.category,
-      },
-    ]
-  }
-
-  if (product.variants?.length) {
-    if (product.variants.length <= 1) {
-      data["@type"] = "Product"
-      data.offers = {
-        "@type": "Offer",
-        url: `https://iranofogh.site/products/${product.slug}`,
-        priceCurrency: "IRR",
-        price: (product.variants[0].price ?? product.price),
-        availability:
-          (product.variants[0].stock ?? product.stock ?? 0) > 0
-            ? "https://schema.org/InStock"
-            : "https://schema.org/OutOfStock",
-        itemCondition: "https://schema.org/NewCondition",
-        seller: { "@type": "Organization", name: "ایران افق | Iran Ofogh" },
-      }
-    } else {
-      data["@type"] = "ProductGroup"
-      data.hasVariant = product.variants.map((v: any) => {
-        const variantImage = v.image
-          ? v.image.startsWith("http")
-            ? v.image
-            : `https://iranofogh.site${v.image}`
-          : image
-        return {
-          "@type": "Product",
-          name: v.name || product.name,
-          sku: v.sku || v.id,
-          image: variantImage,
-          offers: {
-            "@type": "Offer",
-            url: `https://iranofogh.site/products/${product.slug}`,
-            priceCurrency: "IRR",
-            price: v.price ?? product.price,
-            availability:
-              (v.stock ?? product.stock ?? 0) > 0
-                ? "https://schema.org/InStock"
-                : "https://schema.org/OutOfStock",
-            itemCondition: "https://schema.org/NewCondition",
-            seller: { "@type": "Organization", name: "ایران افق | Iran Ofogh" },
-          },
-        }
-      })
-      delete data.offers
-    }
-  }
-
-  const attributes = [
-    product.brand ? { "@type": "PropertyValue", name: "برند", value: product.brand } : null,
-    product.category ? { "@type": "PropertyValue", name: "دسته اصلی", value: product.category } : null,
-    product.subCategory ? { "@type": "PropertyValue", name: "زیردسته", value: product.subCategory } : null,
-    product.rating ? { "@type": "PropertyValue", name: "امتیاز", value: String(product.rating) } : null,
-  ].filter(Boolean)
-
-  if (attributes.length) {
-    data.additionalProperty = attributes
-  }
-  Object.keys(data).forEach((key) => {
-    if (data[key] === undefined) delete data[key]
-  })
 
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
 }
@@ -418,7 +340,6 @@ export function BlogPostingSchema({
     author?: string
     category?: string
     content?: string
-    readTime?: string
   }
 }) {
   const data = {
@@ -445,8 +366,6 @@ export function BlogPostingSchema({
     },
     mainEntityOfPage: { "@type": "WebPage", "@id": `https://iranofogh.site/blog/${article.slug}` },
     articleSection: article.category || "عمومی",
-    inLanguage: "fa-IR",
-    ...(article.readTime ? { timeRequired: article.readTime } : {}),
     ...(article.content ? { articleBody: article.content } : {}),
   }
 
@@ -454,84 +373,33 @@ export function BlogPostingSchema({
 }
 
 export function ItemListSchema({
-  name,
   items,
+  itemType = "Product",
+  name,
 }: {
-  name: string
   items: { name: string; url: string }[]
+  itemType?: string
+  name?: string
 }) {
   const data = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name,
+    name: name || "لیست محصولات",
+    url: "https://iranofogh.site/products",
+    numberOfItems: items.length,
     itemListElement: items.map((item, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      url: item.url.startsWith("http") ? item.url : `https://iranofogh.site${item.url}`,
-      name: item.name,
-    })),
-  }
-
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-    />
-  )
-}
-
-export function VideoObjectSchema({
-  src,
-  name,
-  description,
-}: {
-  src: string
-  name?: string
-  description?: string
-}) {
-  const data: any = {
-    "@context": "https://schema.org",
-    "@type": "VideoObject",
-    name: name || "ویدیوی محصول ایران افق",
-    description: description || "ویدیوی معرفی محصول ایران افق",
-    thumbnailUrl: "https://iranofogh.site/images/hero-projector.png",
-    uploadDate: new Date().toISOString(),
-    contentUrl: src,
-  }
-
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-    />
-  )
-}
-
-export function HowToSchema({
-  name,
-  description,
-  steps,
-}: {
-  name: string
-  description?: string
-  steps: { name: string; text: string }[]
-}) {
-  const data: any = {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    name,
-    description: description || name,
-    step: steps.map((s, i) => ({
-      "@type": "HowToStep",
-      position: i + 1,
-      name: s.name,
-      text: s.text,
+      item: {
+        "@type": itemType,
+        name: item.name,
+        url: `https://iranofogh.site${item.url}`,
+      },
     })),
   }
 
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
 }
-
 
 export function SiteNavigationElementSchema() {
   const navItems = [
@@ -645,66 +513,32 @@ export function WebPageSchema({
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
 }
 
-export function ArticleSchema({
-  title,
-  excerpt,
-  slug,
-  publishedAt,
-  author,
-  category,
-  content,
-}: {
-  title: string
-  excerpt?: string
-  slug: string
-  publishedAt?: string
-  author?: string
-  category?: string
-  content?: string
-}) {
-  const data: any = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: title,
-    description: excerpt || title,
-    url: `https://iranofogh.site${slug}`,
-    inLanguage: "fa-IR",
-    publisher: {
-      "@type": "Organization",
-      name: "ایران افق | Iran Ofogh",
-    },
-  }
-  if (publishedAt) data.datePublished = publishedAt
-  if (author) data.author = { "@type": "Person", name: author }
-  if (category) data.articleSection = category
-  if (content) data.articleBody = content
-
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
-}
-
-export function CollectionPageSchema({
+export function VideoObjectSchema({
   name,
   description,
-  slug,
+  thumbnailUrl,
+  contentUrl,
+  uploadDate,
+  duration,
 }: {
   name: string
-  description?: string
-  slug: string
+  description: string
+  thumbnailUrl?: string
+  contentUrl?: string
+  uploadDate?: string
+  duration?: string
 }) {
   const data = {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
+    "@type": "VideoObject",
     name,
-    description: description || name,
-    url: `https://iranofogh.site${slug}`,
-    inLanguage: "fa-IR",
-    isPartOf: {
-      "@type": "WebSite",
-      name: "ایران افق | Iran Ofogh",
-      url: "https://iranofogh.site",
-    },
+    description,
+    ...(thumbnailUrl ? { thumbnailUrl } : {}),
+    ...(contentUrl ? { contentUrl } : {}),
+    ...(uploadDate ? { uploadDate } : { uploadDate: new Date().toISOString() }),
+    ...(duration ? { duration } : {}),
+    publisher: { "@type": "Organization", name: "ایران افق | Iran Ofogh" },
   }
 
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
 }
-

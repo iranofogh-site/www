@@ -271,7 +271,7 @@ export function AdminSliders() {
                 {/* Thumbnail */}
                 <div className="relative h-32 w-full shrink-0 sm:w-48">
                   <img src={slide.imageUrl} alt={slide.title} className="h-full w-full object-cover" loading="lazy" />
-                  <Badge className="absolute right-2 top-2 text-[9px]">
+                  <Badge className="absolute left-2 top-2 text-[9px]">
                     {slide.order + 1}
                   </Badge>
                 </div>

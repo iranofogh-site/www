@@ -74,8 +74,7 @@ export function AdminSearchManagement() {
         setMessage(`✅ ایندکس با موفقیت بازسازی شد: ${data.products ?? 0} محصول، ${data.categories ?? 0} دسته‌بندی، ${data.blogs ?? 0} مقاله`)
         fetchStats()
       } else {
-        const errorMessage = data.error || data.message || "خطا در بازسازی ایندکس"
-        setMessage(`❌ ${errorMessage}`)
+        setMessage(`❌ ${data.error || "خطا در بازسازی ایندکس"}`)
       }
     } catch (err) {
       setMessage(`❌ ${err instanceof Error ? err.message : "خطا در ارتباط با سرور"}`)

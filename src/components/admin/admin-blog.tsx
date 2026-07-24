@@ -207,16 +207,12 @@ export function AdminBlog() {
   async function handleDelete() {
     if (!deleteId) return
     try {
-      const res = await fetch(`/api/admin/blog/${deleteId}`, { method: "DELETE" })
-      const data = await res.json().catch(() => ({}))
-      if (!res.ok) {
-        throw new Error(data?.error || "خطا در حذف مقاله")
-      }
+      await fetch(`/api/admin/blog/${deleteId}`, { method: "DELETE" })
       toast.success("مقاله حذف شد")
       setDeleteId(null)
       load()
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "خطا در حذف مقاله")
+    } catch {
+      toast.error("خطا در حذف مقاله")
     }
   }
 
@@ -273,7 +269,7 @@ export function AdminBlog() {
                   <TableHead className="text-xs">نویسنده</TableHead>
                   <TableHead className="text-xs">تاریخ</TableHead>
                   <TableHead className="text-xs">مطالعه</TableHead>
-                  <TableHead className="text-right text-xs">عملیات</TableHead>
+                  <TableHead className="text-left text-xs">عملیات</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -293,7 +289,7 @@ export function AdminBlog() {
                     <TableCell className="text-xs">{article.author}</TableCell>
                     <TableCell className="text-xs">{toPersianDigits(article.date)}</TableCell>
                     <TableCell className="text-xs">{toPersianDigits(article.readTime)} دقیقه</TableCell>
-                    <TableCell className="text-right">
+                    <TableCell className="text-left">
                       <div className="flex items-center justify-end gap-1">
                         <Link href={`/blog/${article.slug}`} target="_blank">
                           <Button

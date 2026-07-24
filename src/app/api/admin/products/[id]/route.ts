@@ -2,12 +2,8 @@ import { NextResponse } from "next/server"
 import { createAdminClient } from "@/lib/supabase/admin"
 import { mapSupabaseProduct, mapProductToSupabase, type SupabaseProduct } from "@/lib/supabase/mappers"
 import { updateProduct, deleteProduct, getProductById } from "@/lib/products-store"
-import { requireAdminAuth } from "@/lib/admin-auth"
 
-export async function GET(request: Request, { params }: { params: { id: string } }) {
-  const adminAuth = requireAdminAuth(request)
-  if (adminAuth instanceof NextResponse) return adminAuth
-
+export async function GET(_request: Request, { params }: { params: { id: string } }) {
   const id = decodeURIComponent(params.id)
   try {
     const local = getProductById(id)
@@ -25,9 +21,6 @@ export async function GET(request: Request, { params }: { params: { id: string }
 }
 
 export async function PUT(request: Request, { params }: { params: { id: string } }) {
-  const adminAuth = requireAdminAuth(request, "products.write")
-  if (adminAuth instanceof NextResponse) return adminAuth
-
   const id = decodeURIComponent(params.id)
   try {
     const body = await request.json()
@@ -65,10 +58,7 @@ export async function PUT(request: Request, { params }: { params: { id: string }
   }
 }
 
-export async function DELETE(request: Request, { params }: { params: { id: string } }) {
-  const adminAuth = requireAdminAuth(request, "products.write")
-  if (adminAuth instanceof NextResponse) return adminAuth
-
+export async function DELETE(_request: Request, { params }: { params: { id: string } }) {
   const id = decodeURIComponent(params.id)
   try {
     const local = deleteProduct(id)

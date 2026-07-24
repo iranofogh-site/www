@@ -144,7 +144,7 @@ export function AdminTax() {
                   <TableHead>نوع</TableHead>
                   <TableHead>منطقه</TableHead>
                   <TableHead>وضعیت</TableHead>
-                  <TableHead className="text-right">عملیات</TableHead>
+                  <TableHead className="text-left">عملیات</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

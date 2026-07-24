@@ -1,11 +1,7 @@
 import { NextResponse } from "next/server"
 import { db } from "@/lib/db"
-import { requireAdminAuth } from "@/lib/admin-auth"
 
-export async function GET(request: Request) {
-  const adminAuth = requireAdminAuth(request)
-  if (adminAuth instanceof NextResponse) return adminAuth
-
+export async function GET() {
   try {
     const tables = await db.$queryRaw`
       SELECT TABLE_NAME, TABLE_ROWS, DATA_LENGTH, ENGINE
@@ -57,9 +53,6 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const adminAuth = requireAdminAuth(request, "settings.write")
-  if (adminAuth instanceof NextResponse) return adminAuth
-
   try {
     const { searchParams } = new URL(request.url)
     const action = searchParams.get("action")

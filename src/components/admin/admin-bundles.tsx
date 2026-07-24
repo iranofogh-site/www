@@ -297,7 +297,7 @@ export function AdminBundles() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="جستجوی باندل..."
-            className="w-full rounded-lg border border-slate-200 py-2 pl-9 pr-3 text-xs outline-none transition-colors focus:border-emerald-400"
+            className="w-full rounded-lg border border-slate-200 py-2 pr-9 pl-3 text-xs outline-none transition-colors focus:border-emerald-400"
           />
         </div>
       </div>
@@ -403,7 +403,7 @@ export function AdminBundles() {
                 value={productSearch}
                 onChange={(e) => setProductSearch(e.target.value)}
                 placeholder="جستجوی محصول برای افزودن..."
-                className="w-full rounded-lg border border-slate-200 py-2 pl-9 pr-3 text-xs outline-none transition-colors focus:border-emerald-400"
+                className="w-full rounded-lg border border-slate-200 py-2 pr-9 pl-3 text-xs outline-none transition-colors focus:border-emerald-400"
               />
               {productResults.length > 0 && (
                 <div className="absolute z-10 mt-1 w-full rounded-lg border border-slate-200 bg-white shadow-lg">
@@ -505,7 +505,7 @@ export function AdminBundles() {
                 <th className="px-3 py-2 text-right font-medium text-slate-600">قیمت باندل</th>
                 <th className="px-3 py-2 text-right font-medium text-slate-600">تخفیف</th>
                 <th className="px-3 py-2 text-right font-medium text-slate-600">وضعیت</th>
-                <th className="px-3 py-2 text-right font-medium text-slate-600">عملیات</th>
+                <th className="px-3 py-2 text-left font-medium text-slate-600">عملیات</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">

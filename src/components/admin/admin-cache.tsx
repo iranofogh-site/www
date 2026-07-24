@@ -20,18 +20,11 @@ interface CacheStatus {
   isEnabled: boolean
 }
 
-interface CacheSettings {
-  pageCacheEnabled: boolean
-  browserCacheEnabled: boolean
-  cacheDuration: number
-  excludeUrls: string[]
-}
-
 export function AdminCache() {
   const [status, setStatus] = useState<CacheStatus | null>(null)
   const [loading, setLoading] = useState(true)
   const [clearing, setClearing] = useState<string | null>(null)
-  const [settings, setSettings] = useState<CacheSettings | null>(null)
+  const [enabled, setEnabled] = useState(true)
 
   async function load() {
     setLoading(true)
@@ -39,7 +32,7 @@ export function AdminCache() {
       const res = await fetch("/api/admin/cache")
       const data = await res.json()
       setStatus(data)
-      setSettings(data.settings ?? null)
+      setEnabled(data.isEnabled ?? true)
     } catch { /* ignore */ }
     finally { setLoading(false) }
   }
@@ -63,16 +56,15 @@ export function AdminCache() {
   }
 
   async function toggleCache(v: boolean) {
-    const next = { ...(settings ?? { pageCacheEnabled: true, browserCacheEnabled: true, cacheDuration: 3600, excludeUrls: [] }), pageCacheEnabled: v }
-    setSettings(next)
+    setEnabled(v)
     try {
-      const res = await fetch("/api/admin/cache?action=settings", {
-        method: "POST",
+      const res = await fetch("/api/admin/cache", {
+        method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(next),
+        body: JSON.stringify({ enabled: v }),
       })
       if (res.ok) toast.success(v ? "کش فعال شد" : "کش غیرفعال شد")
-    } catch { setSettings({ ...next, pageCacheEnabled: !v }); toast.error("خطا") }
+    } catch { setEnabled(!v); toast.error("خطا") }
   }
 
   return (
@@ -86,8 +78,8 @@ export function AdminCache() {
           <div className="flex items-center justify-between">
             <CardTitle className="text-sm">وضعیت کش</CardTitle>
             <div className="flex items-center gap-2">
-              <Switch checked={settings?.pageCacheEnabled ?? true} onCheckedChange={toggleCache} />
-              <Label>{(settings?.pageCacheEnabled ?? true) ? "فعال" : "غیرفعال"}</Label>
+              <Switch checked={enabled} onCheckedChange={toggleCache} />
+              <Label>{enabled ? "فعال" : "غیرفعال"}</Label>
             </div>
           </div>
         </CardHeader>

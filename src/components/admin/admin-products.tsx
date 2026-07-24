@@ -380,8 +380,8 @@ export function AdminProducts() {
                   <TableHead>نام محصول</TableHead>
                   <TableHead className="hidden md:table-cell">برند</TableHead>
                   <TableHead className="hidden sm:table-cell">دسته</TableHead>
-                  <TableHead className="text-right">قیمت</TableHead>
-                  <TableHead className="hidden lg:table-cell text-right">سود</TableHead>
+                  <TableHead className="text-left">قیمت</TableHead>
+                  <TableHead className="hidden lg:table-cell text-left">سود</TableHead>
                   <TableHead className="text-center">موجودی</TableHead>
                   <TableHead className="text-center">عملیات</TableHead>
                 </TableRow>
@@ -441,7 +441,7 @@ export function AdminProducts() {
                           {CATEGORY_LABEL[p.category] ?? p.category}
                         </span>
                       </TableCell>
-                      <TableCell className="text-right">
+                      <TableCell className="text-left">
                         <div className="flex flex-col">
                           <span className="font-semibold text-slate-800">
                             {formatPrice(p.price)}
@@ -453,7 +453,7 @@ export function AdminProducts() {
                           )}
                         </div>
                       </TableCell>
-                      <TableCell className="hidden lg:table-cell text-right">
+                      <TableCell className="hidden lg:table-cell text-left">
                         {p.costPrice ? (
                           <div className="flex flex-col">
                             <span className="font-semibold text-violet-600">

@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server"
 import { createAdminClient } from "@/lib/supabase/admin"
 import { blogArticles } from "@/data/blog"
-import { requireAdminAuth } from "@/lib/admin-auth"
 
 async function trySupabaseList(category?: string | null) {
   const supabase = createAdminClient()
@@ -24,9 +23,6 @@ async function trySupabaseCreate(article: Record<string, unknown>) {
 }
 
 export async function GET(request: Request) {
-  const adminAuth = requireAdminAuth(request)
-  if (adminAuth instanceof NextResponse) return adminAuth
-
   try {
     const { searchParams } = new URL(request.url)
     const category = searchParams.get("category")
@@ -47,9 +43,6 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const adminAuth = requireAdminAuth(request, "content.write")
-  if (adminAuth instanceof NextResponse) return adminAuth
-
   try {
     const body = await request.json()
 

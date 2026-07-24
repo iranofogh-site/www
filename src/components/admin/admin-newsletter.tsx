@@ -198,7 +198,7 @@ export function AdminNewsletter() {
                   <th className="px-3 py-2 text-right">نام</th>
                   <th className="px-3 py-2 text-right">تاریخ عضویت</th>
                   <th className="px-3 py-2 text-right">وضعیت</th>
-                  <th className="px-3 py-2 text-right">عملیات</th>
+                  <th className="px-3 py-2 text-left">عملیات</th>
                 </tr>
               </thead>
               <tbody>

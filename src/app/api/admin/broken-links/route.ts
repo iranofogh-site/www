@@ -1,12 +1,8 @@
 import { NextResponse } from "next/server"
 import { db } from "@/lib/db"
 import { listProducts } from "@/lib/products-store"
-import { requireAdminAuth } from "@/lib/admin-auth"
 
-export async function GET(request: Request) {
-  const adminAuth = requireAdminAuth(request)
-  if (adminAuth instanceof NextResponse) return adminAuth
-
+export async function GET() {
   try {
     const urls: { url: string; sourceUrl: string; sourceType: string }[] = []
 

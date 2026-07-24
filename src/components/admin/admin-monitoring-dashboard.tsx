@@ -85,10 +85,6 @@ export function AdminMonitoringDashboard() {
     )
   }
 
-  const metrics = data.metrics && typeof data.metrics === "object" && "products" in data.metrics
-    ? (data.metrics as HealthData["metrics"])
-    : { products: 0, orders: 0, users: 0, revenue: 0 }
-
   const statusIcon = data.healthy ? (
     <CheckCircle2 className="w-5 h-5 text-green-500" />
   ) : (
@@ -103,16 +99,16 @@ export function AdminMonitoringDashboard() {
   }
 
   return (
-    <div className="space-y-6" dir="rtl">
+    <div className="space-y-6" dir="ltr">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <Activity className="w-6 h-6" />
-          <h2 className="text-2xl font-bold">پایش سیستمی</h2>
+          <h2 className="text-2xl font-bold">System Monitoring</h2>
         </div>
         <div className="flex items-center gap-3">
           <Badge variant={data.healthy ? "default" : "destructive"}>
-            {data.healthy ? "سالم" : "کاهش یافته"}
+            {data.healthy ? "Healthy" : "Degraded"}
           </Badge>
           <span className="text-sm text-muted-foreground">
             v{data.version} · {data.environment}
@@ -120,7 +116,7 @@ export function AdminMonitoringDashboard() {
           <button
             onClick={fetchHealth}
             className="p-2 rounded-md hover:bg-accent transition-colors"
-            title="بازخوانی"
+            title="Refresh"
           >
             <RefreshCw className="w-4 h-4" />
           </button>
@@ -146,7 +142,7 @@ export function AdminMonitoringDashboard() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{data.system.cpus}</div>
-            <p className="text-xs text-muted-foreground">Load: {(data.system.loadAvg ?? []).map(l => l.toFixed(2)).join(", ")}</p>
+            <p className="text-xs text-muted-foreground">Load: {data.system.loadAvg.map(l => l.toFixed(2)).join(", ")}</p>
           </CardContent>
         </Card>
         <Card>
@@ -155,10 +151,10 @@ export function AdminMonitoringDashboard() {
             <HardDrive className="w-4 h-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{data.system.memory?.usagePercent ?? "0.0"}%</div>
+            <div className="text-2xl font-bold">{data.system.memory.usagePercent}%</div>
             <p className="text-xs text-muted-foreground">
-              {((data.system.memory?.free ?? 0) / 1024 / 1024 / 1024).toFixed(1)}G free /{" "}
-              {((data.system.memory?.total ?? 0) / 1024 / 1024 / 1024).toFixed(1)}G total
+              {(data.system.memory.free / 1024 / 1024 / 1024).toFixed(1)}G free /{" "}
+              {(data.system.memory.total / 1024 / 1024 / 1024).toFixed(1)}G total
             </p>
           </CardContent>
         </Card>
@@ -215,16 +211,16 @@ export function AdminMonitoringDashboard() {
         <CardContent>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
-              { label: "Products", value: metrics.products, icon: Package },
-              { label: "Orders", value: metrics.orders, icon: ShoppingCart },
-              { label: "Users", value: metrics.users, icon: Users },
-              { label: "Revenue", value: Number(metrics.revenue ?? 0).toLocaleString(), icon: DollarSign },
+              { label: "Products", value: data.metrics.products, icon: Package },
+              { label: "Orders", value: data.metrics.orders, icon: ShoppingCart },
+              { label: "Users", value: data.metrics.users, icon: Users },
+              { label: "Revenue", value: data.metrics.revenue.toLocaleString(), icon: DollarSign },
             ].map(({ label, value, icon: Icon }) => (
               <div key={label} className="flex items-center gap-3 p-3 rounded-lg border">
                 <Icon className="w-5 h-5 text-muted-foreground" />
                 <div>
                   <div className="text-sm text-muted-foreground">{label}</div>
-                  <div className="text-xl font-bold">{(value ?? 0).toLocaleString()}</div>
+                  <div className="text-xl font-bold">{value.toLocaleString()}</div>
                 </div>
               </div>
             ))}

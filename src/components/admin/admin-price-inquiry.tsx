@@ -55,7 +55,7 @@ export function AdminPriceInquiry() {
               <Label className="text-xs">درصد سود مورد نظر</Label>
               <div className="relative">
                 <Input type="number" value={profitPercent} onChange={(e) => setProfitPercent(e.target.value)} placeholder="30" dir="ltr" className="pl-7" />
-                <Percent size={14} className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                <Percent size={14} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
               </div>
             </div>
             <div className="flex items-end">
@@ -121,7 +121,7 @@ function DiscountCalculator() {
         <Input type="number" value={originalPrice} onChange={(e) => setOriginalPrice(e.target.value)} placeholder="قیمت اصلی" dir="ltr" />
         <div className="relative">
           <Input type="number" value={discountPercent} onChange={(e) => setDiscountPercent(e.target.value)} placeholder="درصد تخفیف" dir="ltr" className="pl-7" />
-          <Percent size={14} className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Percent size={14} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
         </div>
         <Button onClick={calculate} variant="outline">محاسبه</Button>
       </div>

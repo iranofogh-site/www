@@ -139,7 +139,7 @@ export function AdminReturns() {
                   <TableHead>مشتری</TableHead>
                   <TableHead>تاریخ</TableHead>
                   <TableHead>وضعیت</TableHead>
-                  <TableHead className="text-right">عملیات</TableHead>
+                  <TableHead className="text-left">عملیات</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

@@ -22,7 +22,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: BlogPageProps): Promise<Metadata> {
   const { slug } = await params
   const article = blogArticles.find((a) => a.slug === slug)
-  if (!article) return { title: "مقاله یافت نشد | ایران افق | Iran Ofogh", alternates: { canonical: "https://iranofogh.site/blog" } }
+  if (!article) return { title: "مقاله یافت نشد | ایران افق | Iran Ofogh" }
   const heroImages = getBlogArticleImages(
     article.slug,
     blogArticles.findIndex((a) => a.id === article.id),
@@ -36,7 +36,6 @@ export async function generateMetadata({ params }: BlogPageProps): Promise<Metad
     publishedAt: article.date,
     author: article.author,
     category: article.category,
-    readTime: `${article.readTime} دقیقه`,
   })
 }
 
@@ -54,19 +53,6 @@ export default async function BlogDetailPage({ params }: BlogPageProps) {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-background to-muted/30" dir="rtl">
-      <BlogPostingSchema
-        article={{
-          title: article.title,
-          excerpt: article.excerpt,
-          image: heroImages[0],
-          slug: article.slug,
-          publishedAt: article.date,
-          author: article.author,
-          category: article.category,
-          readTime: `${article.readTime} دقیقه`,
-          content: article.content.slice(0, 1000),
-        }}
-      />
       <BlogPostingSchema
         article={{
           title: article.title,

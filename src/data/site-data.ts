@@ -8,11 +8,11 @@ export const categories: Category[] = [
     nameEn: "Projector",
     tagline: "تصویر بزرگ، تجربه‌ای بی‌نظیر",
     description:
-      "ویدئو پروژکتور استوک و نو با گارانتی معتبر، فول‌اچ‌دی و 4K برندهای اپسون، اپتوما، بنکو، ایسر و ویوسونیک برای خانه، آموزش، سالن و اداری.",
+      "انواع پروژکتورهای فول‌اچ‌دی و 4K برندهای اپسون، اپتوما، بنکو، ایسر و ویوسونیک برای سینمای خانگی، آموزش و سالن‌ها.",
     icon: "Projector",
     color: "from-amber-500 to-orange-600",
     accent: "#f59e0b",
-    image: "/images/cat/optimized/Sleek projector in futuristic tech advert.webp",
+    image: "/images/cat/Sleek projector in futuristic tech advert.png",
   },
   {
     id: "solar",
@@ -25,7 +25,7 @@ export const categories: Category[] = [
     icon: "Sun",
     color: "from-yellow-500 to-amber-500",
     accent: "#eab308",
-    image: "/images/cat/optimized/Renewable energy at sunset.webp",
+    image: "/images/cat/Renewable energy at sunset.png",
   },
   {
     id: "pc",
@@ -38,7 +38,7 @@ export const categories: Category[] = [
     icon: "Cpu",
     color: "from-rose-500 to-red-600",
     accent: "#f43f5e",
-    image: "/images/cat/optimized/Futuristic PC hardware showcase with purple accents.webp",
+    image: "/images/cat/Futuristic PC hardware showcase with purple accents.png",
   },
   {
     id: "security",
@@ -47,11 +47,11 @@ export const categories: Category[] = [
     nameEn: "Security & CCTV",
     tagline: "حفاظت هوشمند، خیال راحت",
     description:
-      "دوربین مداربسته نظارتی و امنیتی شامل دام، بولت، PTZ، IP و ضبط‌کننده NVR برندهای Dahua و Hikvision برای اماکن ورزشی، آموزشی، اداری و صنعتی.",
+      "دوربین‌های مداربسته دام، بولت، PTZ و ضبط‌کننده NVR برندهای Hikvision و Dahua برای امنیت کامل خانه و محل کار.",
     icon: "Camera",
     color: "from-emerald-500 to-teal-600",
     accent: "#10b981",
-    image: "/images/cat/optimized/Futuristic surveillance in purple hues.webp",
+    image: "/images/cat/Futuristic surveillance in purple hues.png",
   },
 ]
 
@@ -93,7 +93,7 @@ export const testimonials: Testimonial[] = [
     role: "مدیر فنی",
     city: "تهران",
     rating: 5,
-    text: "ویدئو پروژکتور اپسون را از ایران افق خریداری کردم. کیفیت تصویر فوق‌العاده است و مشاوره تخصصی قبل از خرید کمک زیادی کرد.",
+    text: "پروژکتور اپسون را از ایران افق خریداری کردم. کیفیت تصویر فوق‌العاده است و مشاوره تخصصی قبل از خرید کمک زیادی کرد.",
     initial: "م",
   },
   {
@@ -129,7 +129,7 @@ export const testimonials: Testimonial[] = [
     role: "صاحب آموزشگاه",
     city: "تبریز",
     rating: 4,
-    text: "چند ویدئو پروژکتور برای کلاس‌ها خریدیم. تنوع مدل‌ها زیاد و راهنمایی خوبی شد. ارسال هم سریع بود.",
+    text: "چند پروژکتور برای کلاس‌ها خریدیم. تنوع مدل‌ها زیاد و راهنمایی خوبی شد. ارسال هم سریع بود.",
     initial: "ح",
   },
   {
@@ -148,14 +148,14 @@ export const faqs: Faq[] = [
     id: "f1",
     question: "گارانتی محصولات چگونه است؟",
     answer:
-      "تمامی محصولات ایران افق دارای گارانتی اصالت و سلامت کالا هستند. ویدئو پروژکتورها ۲۴ ماه، دوربین‌های داهوا ۱۸ ماه، پنل‌های خورشیدی ۲۵ سال و قطعات کامپیوتر طبق گارانتی برند ارائه می‌شوند.",
+      "تمامی محصولات ایران افق دارای گارانتی اصالت و سلامت کالا هستند. پروژکتورها ۲۴ ماه، دوربین‌های داهوا ۱۸ ماه، پنل‌های خورشیدی ۲۵ سال و قطعات کامپیوتر طبق گارانتی برند ارائه می‌شوند.",
     category: "عمومی",
   },
   {
     id: "f2",
     question: "آیا نصب و راه‌اندازی انجام می‌دهید؟",
     answer:
-      "بله، تیم فنی ایران افق خدمات نصب و راه‌اندازی ویدئو پروژکتور، سیستم‌های مداربسته و کیت‌های برق خورشیدی را در سراسر کشور ارائه می‌دهد. برای کیت‌های خورشیدی نصب رایگان است.",
+      "بله، تیم فنی ایران افق خدمات نصب و راه‌اندازی پروژکتور، سیستم‌های مداربسته و کیت‌های برق خورشیدی را در سراسر کشور ارائه می‌دهد. برای کیت‌های خورشیدی نصب رایگان است.",
     category: "خدمات",
   },
   {
@@ -181,9 +181,9 @@ export const faqs: Faq[] = [
   },
   {
     id: "f6",
-    question: "برای خرید ویدئو پروژکتور کدام مدل مناسب من است؟",
+    question: "برای پروژکتور کدام مدل مناسب من است؟",
     answer:
-      "انتخاب ویدئو پروژکتور به کاربرد (سینمای خانگی/آموزش/سالن)، روشنایی محیط و متراژ بستگی دارد. برای کلاس و سالن مدل‌های ۴۰۰۰ لومن اپسون و برای سینمای خانگی مدل‌های 4K اپتوما پیشنهاد می‌شود.",
+      "انتخاب پروژکتور به کاربرد (سینمای خانگی/آموزش/سالن)، روشنایی محیط و متراژ بستگی دارد. برای کلاس و سالن مدل‌های ۴۰۰۰ لومن اپسون و برای سینمای خانگی مدل‌های 4K اپتوما پیشنهاد می‌شود.",
     category: "محصول",
   },
   {
@@ -275,7 +275,7 @@ export const companyInfo = {
   nameEn: "Iran Ofogh",
   slogan: "فناوری برای زندگی بهتر",
   description:
-    "ایران افق | Iran Ofogh با بیش از ۱۵ سال تجربه، ارائه‌دهنده تخصصی ویدئو پروژکتور استوک با گارانتی، دوربین مداربسته، برق خورشیدی و قطعات کامپیوتر با گارانتی معتبر و پشتیبانی حرفه‌ای در سراسر کشور.",
+    "ایران افق | Iran Ofogh با بیش از ۱۵ سال تجربه، ارائه‌دهنده تخصصی پروژکتور، دوربین مداربسته، برق خورشیدی و قطعات کامپیوتر با گارانتی معتبر و پشتیبانی حرفه‌ای در سراسر کشور.",
   phones: ["۰۲۱-۹۱۳۰۰۸۵۸", "۰۲۶-۹۱۳۰۰۸۵۸"],
   phone: "۰۲۱-۹۱۳۰۰۸۵۸",
   mobile: "۰۹۹۱۲۹۴۲۱۱۷",

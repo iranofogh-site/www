@@ -3,7 +3,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { portfolioItems } from "@/data/portfolio"
 import { Icon } from "@/components/icon"
-import { MapPin, Calendar, ArrowLeft, Star } from "lucide-react"
+import { MapPin, Calendar, ArrowLeft } from "lucide-react"
 
 export const metadata: Metadata = {
   title: "نمونه کارها | ایران افق",
@@ -21,8 +21,10 @@ export default function PortfolioPage() {
             <Icon name="Briefcase" size={16} />
             نمونه کارهای ایران افق
           </span>
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl text-primary">
-            نمونه کارهای فروش نصب و راه اندازی و پشتیبانی دوربین آی پی و انتقال تصویر
+          <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
+            <span className="bg-gradient-to-r from-primary to-violet-600 bg-clip-text text-transparent">
+              نمونه کارهای فروش نصب و راه اندازی و پشتیبانی دوربین آی پی و انتقال تصویر
+            </span>
           </h1>
           <p className="mt-2 max-w-2xl mx-auto text-muted-foreground">
             افتخار ما اجرای پروژه‌های موفق دوربین مداربسته آی‌پی و انتقال تصویر در سراسر کشور است
@@ -86,13 +88,17 @@ export default function PortfolioPage() {
                   <Icon name="UserRound" size={14} />
                   <span>تکنسین فنی: {item.technician}</span>
                 </div>
-
-                <div className="mt-4 flex items-center justify-between">
-                  <Link href={`/portfolio/${item.slug}/comments`} className="text-xs text-primary hover:underline">
-                    {String((item as any).comments?.length ?? 0)} نظر
-                  </Link>
+                {/* Tags */}
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {item.tags.slice(0, 3).map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-md bg-muted px-2 py-0.5 text-xs text-muted-foreground"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
-
                 <div className="mt-4 flex items-center gap-1 text-sm font-medium text-primary">
                   مشاهده جزئیات
                   <ArrowLeft className="size-4" />

@@ -324,7 +324,7 @@ export function AdminMedia() {
                 {/* Selection check */}
                 <div
                   className={cn(
-                    "absolute right-2 top-2 flex h-5 w-5 items-center justify-center rounded-full border-2 bg-white transition-all",
+                    "absolute left-2 top-2 flex h-5 w-5 items-center justify-center rounded-full border-2 bg-white transition-all",
                     selected.includes(item.id)
                       ? "border-violet-600 bg-violet-600"
                       : "border-slate-300 opacity-0 group-hover:opacity-100",

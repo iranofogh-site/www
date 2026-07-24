@@ -17,11 +17,11 @@ export default function robots(): MetadataRoute.Robots {
       },
       {
         userAgent: "GPTBot",
-        allow: "/",
+        disallow: "/",
       },
       {
         userAgent: "ChatGPT-User",
-        allow: "/",
+        disallow: "/",
       },
     ],
     sitemap: "https://iranofogh.site/sitemap.xml",

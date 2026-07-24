@@ -169,7 +169,7 @@ export function AdminRedirects() {
                   <TableHead>نوع</TableHead>
                   <TableHead>بازدید</TableHead>
                   <TableHead>وضعیت</TableHead>
-                  <TableHead className="text-right">عملیات</TableHead>
+                  <TableHead className="text-left">عملیات</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

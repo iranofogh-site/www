@@ -25,11 +25,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
           {children}
         </main>
         {!hide && <MobileNav />}
-        {!hide && (
-          <div className="pb-[env(safe-area-inset-bottom)]">
-            <SiteFooter />
-          </div>
-        )}
+        {isHome && <SiteFooter />}
         {!hide && <BackToTop />}
         {!hide && <ChatWidget />}
       </div>

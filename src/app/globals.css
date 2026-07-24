@@ -1435,21 +1435,4 @@ input[type="number"]::-webkit-outer-spin-button {
   }
 }
 
-.shimmer-block {
-  position: relative;
-  overflow: hidden;
-  background-color: #e5e7eb;
-}
-.shimmer-block::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-  animation: shimmer 1.5s infinite;
-}
-@keyframes shimmer {
-  100% { transform: translateX(100%); }
-}
-
 

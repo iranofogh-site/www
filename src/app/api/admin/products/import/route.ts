@@ -3,7 +3,6 @@ import { createAdminClient } from "@/lib/supabase/admin"
 import { mapProductToSupabase, type SupabaseProduct } from "@/lib/supabase/mappers"
 import { createProduct } from "@/lib/products-store"
 import * as XLSX from "xlsx"
-import { requireAdminAuth } from "@/lib/admin-auth"
 
 export const runtime = "nodejs"
 
@@ -43,9 +42,6 @@ function slugify(name: string): string {
 }
 
 export async function POST(request: Request) {
-  const adminAuth = requireAdminAuth(request, "products.write")
-  if (adminAuth instanceof NextResponse) return adminAuth
-
   try {
     const formData = await request.formData()
     const file = formData.get("file") as File | null

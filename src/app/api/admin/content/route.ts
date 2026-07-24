@@ -1,9 +1,8 @@
 import { NextResponse } from "next/server"
 import { createAdminClient } from "@/lib/supabase/admin"
-import { requireAdminAuth } from "@/lib/admin-auth"
 
 const DEFAULTS: Record<string, string> = {
-  "site.title": "ایران افق | Iran Ofogh | ویدئو پروژکتور و دوربین مداربسته با گارانتی",
+  "site.title": "ایران افق | Iran Ofogh | پروژکتور و دوربین مداربسته با گارانتی",
   "site.description": "فروشگاه تخصصی ویدئو پروژکتور، دوربین مداربسته داهوا، برق خورشیدی و قطعات کامپیوتر",
   "contact.phone": "۰۲۱-۹۱۳۰۰۸۵۸",
   "contact.email": "info@iranofogh.site",
@@ -26,10 +25,7 @@ async function trySupabaseUpsert(items: Record<string, string>) {
   return !error ? rows.length : 0
 }
 
-export async function GET(request: Request) {
-  const adminAuth = requireAdminAuth(request)
-  if (adminAuth instanceof NextResponse) return adminAuth
-
+export async function GET() {
   try {
     const supabaseContent = await trySupabaseGet()
     if (supabaseContent && Object.keys(supabaseContent).length > 0) {
@@ -42,9 +38,6 @@ export async function GET(request: Request) {
 }
 
 export async function PUT(request: Request) {
-  const adminAuth = requireAdminAuth(request, "content.write")
-  if (adminAuth instanceof NextResponse) return adminAuth
-
   try {
     const body = await request.json()
     if (!body || typeof body !== "object" || Array.isArray(body)) {

@@ -1,113 +1,180 @@
-import { Metadata } from "next"
+import { notFound } from "next/navigation"
 import Link from "next/link"
 import Image from "next/image"
+import { Metadata } from "next"
 import { portfolioItems } from "@/data/portfolio"
 import { Icon } from "@/components/icon"
-import { MapPin, Calendar, ArrowLeft, Star, MessageSquare } from "lucide-react"
+import { Check, ArrowLeft, MapPin, Calendar, User, UserRound } from "lucide-react"
 
-type PageProps = {
-  params: { slug: string }
+interface Props {
+  params: Promise<{ slug: string }>
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const item = portfolioItems.find((p) => p.slug === params.slug)
-  if (!item) return { title: "نمونه کار | 404" }
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params
+  const item = portfolioItems.find((p) => p.slug === slug)
+  if (!item) return { title: "پروژه یافت نشد | ایران افق" }
   return {
     title: `${item.title} | ایران افق`,
     description: item.description,
-    alternates: { canonical: `/portfolio/${item.slug}` },
   }
 }
 
-export default function PortfolioDetailPage({ params }: PageProps) {
-  const item = portfolioItems.find((p) => p.slug === params.slug)
-  if (!item) {
-    return (
-      <div className="mx-auto max-w-5xl px-4 py-20 text-center" dir="rtl">
-        <h1 className="text-2xl font-bold">نمونه کار پیدا نشد</h1>
-        <Link href="/portfolio" className="mt-4 inline-block text-primary hover:underline">بازگشت به نمونه کارها</Link>
-      </div>
-    )
-  }
-
-  const comments = (item as any).comments ?? []
-  const avgRating = typeof (item as any).rating === "number" ? (item as any).rating.toFixed(1) : null
+export default async function PortfolioDetailPage({ params }: Props) {
+  const { slug } = await params
+  const item = portfolioItems.find((p) => p.slug === slug)
+  if (!item) notFound()
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-b from-background to-muted/30 py-8 sm:py-10" dir="rtl">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Link href="/portfolio" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary mb-4">
+    <div className="relative min-h-screen bg-gradient-to-b from-background to-muted/30 py-6 sm:py-10" dir="rtl">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        {/* Back link */}
+        <Link
+          href="/portfolio"
+          className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary mb-6 transition-colors"
+        >
           <ArrowLeft className="size-4" />
-          نمونه کارها
+          بازگشت به نمونه کارها
         </Link>
 
-        <div className="grid gap-6 md:grid-cols-2">
-          <div className="relative aspect-video overflow-hidden rounded-2xl bg-muted">
-            {item.images[0] ? (
-              <Image src={item.images[0]} alt={item.title} fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" priority />
-            ) : (
-              <div className="absolute inset-0 flex items-center justify-center">
-                <Icon name="Image" size={40} className="text-muted-foreground/40" />
-              </div>
-            )}
-          </div>
-
-          <div className="flex flex-col gap-4">
-            <div>
-              <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">{item.category}</span>
-              <h1 className="mt-2 text-2xl font-bold">{item.title}</h1>
-              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{item.fullDescription}</p>
+        {/* Hero */}
+        <div className="relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-primary/10 to-violet-600/10 border p-8 md:p-12">
+          {item.images[0] ? (
+            <Image
+              src={item.images[0]}
+              alt={item.title}
+              fill
+              className="object-cover opacity-20"
+              sizes="(max-width: 1024px) 100vw, 1024px"
+            />
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center opacity-5">
+              <Icon name="Image" size={120} />
             </div>
-
-            <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
-              <span className="inline-flex items-center gap-1.5"><MapPin className="size-3.5" />{item.location}</span>
-              <span className="inline-flex items-center gap-1.5"><Calendar className="size-3.5" />{item.date}</span>
-              <span className="inline-flex items-center gap-1.5"><Icon name="UserRound" size={14} />{item.technician}</span>
-            </div>
-
-            <div className="flex items-center justify-between rounded-xl border p-4">
-              <div className="flex items-center gap-1.5 text-amber-600">
-                <Star className="w-5 h-5 fill-amber-500 text-amber-500" />
-                <span className="text-sm font-semibold">{avgRating ?? "—"}</span>
-                <span className="text-xs text-muted-foreground">({comments.length} نظر)</span>
-              </div>
-              <Link href="#نظرات" className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
-                <MessageSquare className="size-3.5" />
-                مشاهده نظرات
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {item.results.map((r) => (
-                <div key={r} className="rounded-xl border bg-card p-3 text-sm">{r}</div>
-              ))}
+          )}
+          <div className="relative">
+            <span className="inline-flex items-center rounded-full bg-primary/20 px-3 py-1 text-xs font-semibold text-primary mb-3">
+              {item.category}
+            </span>
+            <h1 className="text-2xl md:text-3xl font-bold mb-3">{item.title}</h1>
+            <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+              <span className="flex items-center gap-1.5">
+                <MapPin className="size-4" />
+                {item.location}
+              </span>
+              <span className="flex items-center gap-1.5">
+                <Calendar className="size-4" />
+                {item.date}
+              </span>
+              <span className="flex items-center gap-1.5">
+                <User className="size-4" />
+                {item.client}
+              </span>
+              <span className="flex items-center gap-1.5 font-medium text-primary">
+                <UserRound className="size-4" />
+                تکنسین: {item.technician}
+              </span>
             </div>
           </div>
         </div>
 
-        <section id="نظرات" className="mt-10">
-          <h2 className="text-xl font-bold mb-3">نظرات مشتریان</h2>
-          <div className="grid gap-4 md:grid-cols-2">
-            {comments.map((c: any, idx: number) => (
-              <div key={idx} className="rounded-2xl border bg-card p-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <div className="font-medium text-sm">{c.author}</div>
-                    <div className="text-xs text-muted-foreground">{c.date}</div>
+        <div className="grid gap-8 md:grid-cols-3">
+          {/* Gallery */}
+          {item.images.length > 0 && (
+            <div className="md:col-span-3">
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {item.images.map((src, i) => (
+                  <div
+                    key={src}
+                    className="relative aspect-[4/3] overflow-hidden rounded-2xl border bg-muted"
+                  >
+                    <Image
+                      src={src}
+                      alt={`${item.title} - تصویر ${i + 1}`}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    />
                   </div>
-                  {c.rating != null && (
-                    <div className="flex items-center gap-1 text-sm text-amber-600">
-                      <Star className="w-4 h-4 fill-amber-500 text-amber-500" />
-                      <span>{c.rating}/5</span>
-                    </div>
-                  )}
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{c.text}</p>
+                ))}
               </div>
-            ))}
-            {comments.length === 0 && <p className="text-sm text-muted-foreground">هنوز نظری ثبت نشده است.</p>}
+            </div>
+          )}
+
+          {/* Main Content */}
+          <div className="md:col-span-2 space-y-6">
+            {/* Description */}
+            <div className="rounded-2xl border bg-card p-6">
+              <h2 className="text-lg font-bold mb-4">توضیحات پروژه</h2>
+              <div className="whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
+                {item.fullDescription}
+              </div>
+            </div>
+
+            {/* Results */}
+            <div className="rounded-2xl border bg-card p-6">
+              <h2 className="text-lg font-bold mb-4">نتایج پروژه</h2>
+              <ul className="space-y-3">
+                {item.results.map((result) => (
+                  <li key={result} className="flex items-center gap-3 text-sm">
+                    <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-600">
+                      <Check className="size-3.5" />
+                    </span>
+                    {result}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-        </section>
+
+          {/* Sidebar */}
+          <div className="space-y-6">
+            {/* Tags */}
+            <div className="rounded-2xl border bg-card p-5">
+              <h3 className="font-bold text-sm mb-3">برچسب‌ها</h3>
+              <div className="flex flex-wrap gap-1.5">
+                {item.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-lg bg-muted px-3 py-1.5 text-xs font-medium text-muted-foreground"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Client Info */}
+            <div className="rounded-2xl border bg-card p-5">
+              <h3 className="font-bold text-sm mb-3">اطلاعات کارفرما</h3>
+              <p className="text-sm font-medium">{item.client}</p>
+              <p className="text-xs text-muted-foreground mt-1">{item.location}</p>
+            </div>
+
+            {/* Testimonial */}
+            {item.testimonial && (
+              <div className="rounded-2xl border bg-card p-5">
+                <h3 className="font-bold text-sm mb-3">نظر کارفرما</h3>
+                <div className="relative rounded-xl bg-muted/50 p-4">
+                  <p className="text-sm italic text-muted-foreground">&ldquo;{item.testimonial.text}&rdquo;</p>
+                  <div className="mt-3 border-t pt-3">
+                    <p className="text-sm font-medium">{item.testimonial.author}</p>
+                    <p className="text-xs text-muted-foreground">{item.testimonial.role}</p>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* CTA */}
+            <Link
+              href="/contact"
+              className="flex items-center justify-center gap-2 rounded-xl bg-primary p-4 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
+            >
+              <Icon name="Phone" size={16} />
+              درخواست پروژه مشابه
+            </Link>
+          </div>
+        </div>
       </div>
     </div>
   )

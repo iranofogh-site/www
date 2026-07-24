@@ -189,7 +189,7 @@ export function AdminOrders() {
                   <TableHead>کد سفارش</TableHead>
                   <TableHead>مشتری</TableHead>
                   <TableHead className="hidden md:table-cell">تلفن</TableHead>
-                  <TableHead className="text-right">مبلغ</TableHead>
+                  <TableHead className="text-left">مبلغ</TableHead>
                   <TableHead className="text-center">وضعیت</TableHead>
                   <TableHead className="hidden sm:table-cell">تاریخ</TableHead>
                   <TableHead className="text-center">عملیات</TableHead>
@@ -237,7 +237,7 @@ export function AdminOrders() {
                       <TableCell className="hidden text-slate-600 md:table-cell">
                         <span dir="ltr">{toPersianDigits(o.customerPhone)}</span>
                       </TableCell>
-                      <TableCell className="text-right font-semibold text-slate-800">
+                      <TableCell className="text-left font-semibold text-slate-800">
                         {formatPrice(o.total)}
                       </TableCell>
                       <TableCell className="text-center">
@@ -390,8 +390,8 @@ export function AdminOrders() {
                         <TableRow className="bg-slate-50/80 hover:bg-slate-50/80">
                           <TableHead>محصول</TableHead>
                           <TableHead className="text-center">تعداد</TableHead>
-                          <TableHead className="text-right">قیمت واحد</TableHead>
-                          <TableHead className="text-right">مجموع</TableHead>
+                          <TableHead className="text-left">قیمت واحد</TableHead>
+                          <TableHead className="text-left">مجموع</TableHead>
                         </TableRow>
                       </TableHeader>
                        <TableBody>
@@ -403,10 +403,10 @@ export function AdminOrders() {
                             <TableCell className="text-center">
                               {toPersianDigits(it.qty)}
                             </TableCell>
-                            <TableCell className="text-right text-slate-600">
+                            <TableCell className="text-left text-slate-600">
                               {formatPrice(it.price)}
                             </TableCell>
-                            <TableCell className="text-right font-semibold text-slate-800">
+                            <TableCell className="text-left font-semibold text-slate-800">
                               {formatPrice(it.price * it.qty)}
                             </TableCell>
                           </TableRow>

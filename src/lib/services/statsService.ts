@@ -61,7 +61,7 @@ async function computeStats(): Promise<DashboardStats> {
         prisma.blogArticle.count({ where: { status: "published" } as any }),
       ])
 
-    const totalRevenue = (orders ?? []).reduce((sum, o) => sum + Number(o.total), 0)
+    const totalRevenue = orders.reduce((sum, o) => sum + Number(o.total), 0)
 
     const thirtyDaysAgo = new Date()
     thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30)
@@ -79,7 +79,7 @@ async function computeStats(): Promise<DashboardStats> {
     }
 
     const statusCounts: Record<string, number> = {}
-    for (const o of orders ?? []) statusCounts[o.status] = (statusCounts[o.status] || 0) + 1
+    for (const o of orders) statusCounts[o.status] = (statusCounts[o.status] || 0) + 1
 
     const lowStock = await prisma.product.findMany({
       where: { stock: { lt: 5 } } as any,
@@ -91,7 +91,7 @@ async function computeStats(): Promise<DashboardStats> {
     const today = new Date()
     today.setHours(0, 0, 0, 0)
     const todayOrders = orders.filter((o) => new Date(o.createdAt) >= today)
-    const todayRevenue = (todayOrders ?? []).reduce((sum, o) => sum + Number(o.total), 0)
+    const todayRevenue = todayOrders.reduce((sum, o) => sum + Number(o.total), 0)
 
     return {
       overview: {

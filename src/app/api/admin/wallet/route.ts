@@ -1,13 +1,9 @@
 import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { getServerUser } from "@/lib/auth-api"
-import { requireAdminAuth } from "@/lib/admin-auth"
 
 // GET /api/admin/wallet - List all wallets (admin)
-export async function GET(request: Request) {
-  const adminAuth = requireAdminAuth(request)
-  if (adminAuth instanceof NextResponse) return adminAuth
-
+export async function GET() {
   try {
     const user = await getServerUser()
     if (!user || user.role !== "admin") {
@@ -31,9 +27,6 @@ export async function GET(request: Request) {
 
 // POST /api/admin/wallet - Admin adjust wallet balance
 export async function POST(request: Request) {
-  const adminAuth = requireAdminAuth(request, "users.write")
-  if (adminAuth instanceof NextResponse) return adminAuth
-
   try {
     const user = await getServerUser()
     if (!user || user.role !== "admin") {

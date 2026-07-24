@@ -5,11 +5,11 @@ import Link from "next/link"
 import Image from "next/image"
 import { blogArticles } from "@/data/blog"
 import { cn, toPersianDigits } from "@/lib/utils"
-import { useBlogPagination } from "@/hooks/use-blog-pagination"
 import { getBlogArticleImages } from "@/lib/blog-utils-client"
 import { Icon } from "@/components/icon"
 import { ChevronRight, ChevronLeft } from "lucide-react"
 
+const PER_PAGE = 6
 
 const BLOG_COVERS = [
   "/images/blog/post-1.svg",
@@ -23,6 +23,8 @@ const BLOG_COVERS = [
 
 export function BlogClient() {
   const [activeCat, setActiveCat] = React.useState<string>("همه")
+  const [page, setPage] = React.useState(1)
+
   const allCategories = React.useMemo(() => {
     const set = new Set<string>()
     blogArticles.forEach((a) => set.add(a.category))
@@ -34,8 +36,32 @@ export function BlogClient() {
     return blogArticles.filter((a) => a.category === activeCat)
   }, [activeCat])
 
-  const { totalPages, current, start, pageItems, selectCat, goTo, PER_PAGE } = useBlogPagination(filtered.length, activeCat)
-  const visible = React.useMemo(() => filtered.slice(start, start + PER_PAGE), [filtered, start])
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE))
+  const current = Math.min(page, totalPages)
+  const start = (current - 1) * PER_PAGE
+  const visible = filtered.slice(start, start + PER_PAGE)
+
+  const selectCat = (name: string) => {
+    setActiveCat(name)
+    setPage(1)
+  }
+
+  const goTo = (p: number) => {
+    setPage(Math.min(Math.max(1, p), totalPages))
+    if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" })
+  }
+
+  const pageItems = React.useMemo<(number | "ellipsis")[]>(() => {
+    if (totalPages <= 7) return Array.from({ length: totalPages }, (_, i) => i + 1)
+    const items: (number | "ellipsis")[] = [1]
+    const left = Math.max(2, current - 1)
+    const right = Math.min(totalPages - 1, current + 1)
+    if (left > 2) items.push("ellipsis")
+    for (let p = left; p <= right; p++) items.push(p)
+    if (right < totalPages - 1) items.push("ellipsis")
+    items.push(totalPages)
+    return items
+  }, [current, totalPages])
 
   return (
     <div className="relative min-h-screen bg-gradient-to-b from-background to-muted/30 py-6 sm:py-10" dir="rtl">
@@ -57,10 +83,7 @@ export function BlogClient() {
             <button
               key={cat}
               type="button"
-              onClick={() => {
-                setActiveCat(cat)
-                selectCat()
-              }}
+              onClick={() => selectCat(cat)}
               className={cn(
                 "rounded-full border px-4 py-1.5 text-xs font-medium transition-colors",
                 activeCat === cat
@@ -193,8 +216,3 @@ export function BlogClient() {
     </div>
   )
 }
-
-
-
-
-

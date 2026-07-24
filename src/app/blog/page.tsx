@@ -3,10 +3,7 @@ import { BlogClient } from "./blog-client"
 
 export const metadata: Metadata = {
   title: "وبلاگ | ایران افق",
-  description: "مجموعه مقالات تخصصی ایران افق در زمینه ویدئو پروژکتور، دوربین مداربسته، دوربین نظارتی اماکن ورزشی، برق خورشیدی و قطعات کامپیوتر.",
-  alternates: {
-    canonical: "https://iranofogh.site/blog",
-  },
+  description: "مجموعه مقالات و راهنماهای تخصصی در زمینه پروژکتور، دوربین مداربسته، برق خورشیدی و قطعات کامپیوتر.",
 }
 
 export default function BlogPage() {

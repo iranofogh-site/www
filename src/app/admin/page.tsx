@@ -30,7 +30,6 @@ import {
   Percent,
   Megaphone,
   LayoutTemplate,
-  HelpCircle,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -89,7 +88,6 @@ const AdminReferrals = dynamic(() => import("@/components/admin/admin-referrals"
 const AdminDashboardAnalytics = dynamic(() => import("@/components/admin/admin-dashboard-analytics").then(m => ({ default: m.AdminDashboardAnalytics })), { ssr: false })
 const AdminBundles = dynamic(() => import("@/components/admin/admin-bundles").then(m => ({ default: m.AdminBundles })), { ssr: false })
 const AdminTax = dynamic(() => import("@/components/admin/admin-tax").then(m => ({ default: m.AdminTax })), { ssr: false })
-const AdminHelp = dynamic(() => import("@/components/admin/admin-help").then(m => ({ default: m.AdminHelp })), { ssr: false })
 
 interface TabConfigItem {
   id: string
@@ -115,7 +113,6 @@ const CONSOLIDATED_TABS: TabConfigItem[] = [
   { id: "marketing", label: "بازاریابی", icon: Megaphone, permission: "discounts.read" },
   { id: "ai", label: "دستیار هوشمند", icon: Bot, permission: "settings.read" },
   { id: "analytics", label: "گزارشات", icon: BarChart3, permission: "settings.read" },
-  { id: "help", label: "راهنما", icon: HelpCircle, permission: "settings.read" },
   { id: "settings", label: "تنظیمات", icon: Settings, permission: "settings.read" },
   { id: "theme", label: "قالب و ظاهر", icon: Palette, permission: "settings.read" },
   { id: "security", label: "امنیت", icon: Shield, permission: "settings.read" },
@@ -552,7 +549,6 @@ export default function AdminPage() {
               <AdminMonitoringDashboard />
             </div>
           )}
-          {activeTab === "help" && <AdminHelp />}
           {activeTab === "settings" && (
             <div className="space-y-4">
               <AdminSettings />

@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server"
 import fs from "fs"
 import path from "path"
-import { requireAdminAuth } from "@/lib/admin-auth"
 
 const DATA_DIR = path.join(process.cwd(), "data")
 const FILE = path.join(DATA_DIR, "security-settings.json")
@@ -27,10 +26,7 @@ function ensureFile() {
   if (!fs.existsSync(FILE)) fs.writeFileSync(FILE, JSON.stringify(DEFAULT, null, 2), "utf-8")
 }
 
-export async function GET(request: Request) {
-  const adminAuth = requireAdminAuth(request)
-  if (adminAuth instanceof NextResponse) return adminAuth
-
+export async function GET() {
   try {
     ensureFile()
     const raw = fs.readFileSync(FILE, "utf-8")
@@ -41,9 +37,6 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const adminAuth = requireAdminAuth(request, "settings.write")
-  if (adminAuth instanceof NextResponse) return adminAuth
-
   try {
     const body = await request.json()
     ensureFile()

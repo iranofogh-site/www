@@ -1,24 +1,6 @@
 // ─── Guest-to-User Cart Merge ──────────────────────────────────
 import { prisma } from "@/lib/prisma"
 
-interface CartItemRow {
-  id: string
-  productId: string
-  variant: string | null
-  qty: number
-  name: string
-  price: number
-  image: string | null
-  cartId: string
-}
-
-interface CartRow {
-  id: string
-  userId: string | null
-  sessionId: string | null
-  items: CartItemRow[]
-}
-
 /**
  * Merge a guest's cart into the logged-in user's cart.
  * Call this after login/signup when a guest session ID is available.
@@ -40,7 +22,7 @@ export async function mergeCartOnLogin(
       where: { userId },
       include: { items: true },
     }),
-  ]) as [CartRow | null, CartRow | null]
+  ])
 
   if (!guestCart || guestCart.items.length === 0) {
     // Clean up empty guest cart
@@ -50,7 +32,7 @@ export async function mergeCartOnLogin(
     return
   }
 
-  const userItemMap = new Map<string, CartItemRow>(
+  const userItemMap = new Map(
     (userCart?.items ?? []).map((i) => [
       `${i.productId}:${i.variant ?? ""}`,
       i,
@@ -59,7 +41,7 @@ export async function mergeCartOnLogin(
 
   for (const guestItem of guestCart.items) {
     const key = `${guestItem.productId}:${guestItem.variant ?? ""}`
-    const existing = userItemMap.get(key) as CartItemRow | undefined
+    const existing = userItemMap.get(key)
 
     if (existing) {
       // Sum quantities

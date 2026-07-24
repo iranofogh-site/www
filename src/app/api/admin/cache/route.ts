@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server"
 import fs from "fs"
 import path from "path"
-import { requireAdminAuth } from "@/lib/admin-auth"
 
 const CACHE_DIRS = [
   { key: "next", label: "کش Next.js", dir: ".next/cache" },
@@ -18,10 +17,7 @@ const DEFAULT = {
   excludeUrls: [] as string[],
 }
 
-export async function GET(request: Request) {
-  const adminAuth = requireAdminAuth(request)
-  if (adminAuth instanceof NextResponse) return adminAuth
-
+export async function GET() {
   const cacheStatus = CACHE_DIRS.map((c) => {
     const fullPath = path.join(/* turbopackIgnore: true */ process.cwd(), c.dir)
     let size = 0
@@ -57,9 +53,6 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const adminAuth = requireAdminAuth(request, "settings.write")
-  if (adminAuth instanceof NextResponse) return adminAuth
-
   try {
     const { searchParams } = new URL(request.url)
     const action = searchParams.get("action") || "clear"
@@ -78,32 +71,6 @@ export async function POST(request: Request) {
 
     for (const c of dirsToClear) {
     const fullPath = path.join(/* turbopackIgnore: true */ process.cwd(), c.dir)
-      if (fs.existsSync(fullPath)) {
-        try { fs.rmSync(fullPath, { recursive: true, force: true }) }
-        catch { /* ignore */ }
-      }
-    }
-
-    return NextResponse.json({ message: "کش پاکسازی شد" })
-  } catch {
-    return NextResponse.json({ error: "خطا در مدیریت کش" }, { status: 500 })
-  }
-}
-
-export async function DELETE(request: Request) {
-  const adminAuth = requireAdminAuth(request, "settings.write")
-  if (adminAuth instanceof NextResponse) return adminAuth
-
-  try {
-    const { searchParams } = new URL(request.url)
-    const key = searchParams.get("type") || searchParams.get("key")
-
-    const dirsToClear = key
-      ? CACHE_DIRS.filter((d) => d.key === key)
-      : CACHE_DIRS
-
-    for (const c of dirsToClear) {
-      const fullPath = path.join(/* turbopackIgnore: true */ process.cwd(), c.dir)
       if (fs.existsSync(fullPath)) {
         try { fs.rmSync(fullPath, { recursive: true, force: true }) }
         catch { /* ignore */ }

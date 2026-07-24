@@ -1,18 +1,11 @@
 import { NextRequest, NextResponse } from "next/server"
 import { createPage, listPages } from "@/lib/pages"
-import { requireAdminAuth } from "@/lib/admin-auth"
 
-export async function GET(request: Request) {
-  const adminAuth = requireAdminAuth(request)
-  if (adminAuth instanceof NextResponse) return adminAuth
-
+export async function GET() {
   return NextResponse.json({ pages: listPages() })
 }
 
 export async function POST(req: NextRequest) {
-  const adminAuth = requireAdminAuth(req, "content.write")
-  if (adminAuth instanceof NextResponse) return adminAuth
-
   const body = await req.json().catch(() => ({}))
   const result = createPage(body)
   if (!result.ok) {

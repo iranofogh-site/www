@@ -5,19 +5,12 @@ import {
   updateTaxRule,
   deleteTaxRule,
 } from "@/lib/services/taxService"
-import { requireAdminAuth } from "@/lib/admin-auth"
 
-export async function GET(request: Request) {
-  const adminAuth = requireAdminAuth(request)
-  if (adminAuth instanceof NextResponse) return adminAuth
-
+export async function GET() {
   return NextResponse.json({ taxRules: listTaxRules() })
 }
 
 export async function POST(request: Request) {
-  const adminAuth = requireAdminAuth(request, "settings.write")
-  if (adminAuth instanceof NextResponse) return adminAuth
-
   try {
     const body = await request.json()
     const taxRule = createTaxRule(body)
@@ -28,9 +21,6 @@ export async function POST(request: Request) {
 }
 
 export async function PUT(request: Request) {
-  const adminAuth = requireAdminAuth(request, "settings.write")
-  if (adminAuth instanceof NextResponse) return adminAuth
-
   try {
     const { searchParams } = new URL(request.url)
     const id = searchParams.get("id")
@@ -46,9 +36,6 @@ export async function PUT(request: Request) {
 }
 
 export async function DELETE(request: Request) {
-  const adminAuth = requireAdminAuth(request, "settings.write")
-  if (adminAuth instanceof NextResponse) return adminAuth
-
   try {
     const { searchParams } = new URL(request.url)
     const id = searchParams.get("id")

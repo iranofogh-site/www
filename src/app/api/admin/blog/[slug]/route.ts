@@ -4,7 +4,6 @@ import { blogArticles } from "@/data/blog"
 import fs from "fs"
 import path from "path"
 import { fileURLToPath } from "url"
-import { requireAdminAuth } from "@/lib/admin-auth"
 
 interface Params { params: Promise<{ slug: string }> }
 
@@ -40,10 +39,7 @@ function updateStaticArticle(slug: string, updates: Record<string, unknown>) {
   return null
 }
 
-export async function GET(request: Request, { params }: Params) {
-  const adminAuth = requireAdminAuth(request)
-  if (adminAuth instanceof NextResponse) return adminAuth
-
+export async function GET(_request: Request, { params }: Params) {
   try {
     const { slug } = await params
 
@@ -63,9 +59,6 @@ export async function GET(request: Request, { params }: Params) {
 }
 
 export async function PUT(request: Request, { params }: Params) {
-  const adminAuth = requireAdminAuth(request, "content.write")
-  if (adminAuth instanceof NextResponse) return adminAuth
-
   try {
     const { slug } = await params
     const body = await request.json()
@@ -104,31 +97,19 @@ export async function PUT(request: Request, { params }: Params) {
   }
 }
 
-export async function DELETE(request: Request, { params }: Params) {
-  const adminAuth = requireAdminAuth(request, "content.write")
-  if (adminAuth instanceof NextResponse) return adminAuth
-
+export async function DELETE(_request: Request, { params }: Params) {
   try {
     const { slug } = await params
 
-    let removed = false
-    const supabase = createAdminClient()
-    if (supabase) {
-      const { error } = await supabase.from("blogs").delete().eq("slug", slug)
-      if (!error) removed = true
+    const deleted = await trySupabaseDelete(slug)
+    if (deleted) {
+      return NextResponse.json({ success: true })
     }
 
-    if (!removed) {
-      // حذف از آرایه حافظه
-      const idx = blogArticles.findIndex((a: { slug: string }) => a.slug === slug)
-      if (idx >= 0) {
-        blogArticles.splice(idx, 1)
-        removed = true
-      }
-    }
-
-    if (!removed) {
-      return NextResponse.json({ error: "مقاله یافت نشد" }, { status: 404 })
+    // حذف از آرایه حافظه
+    const idx = blogArticles.findIndex((a: { slug: string }) => a.slug === slug)
+    if (idx >= 0) {
+      blogArticles.splice(idx, 1)
     }
 
     // حذف واقعی از فایل blog.ts

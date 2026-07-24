@@ -65,8 +65,8 @@ export function AdminDashboard() {
   const stats: Stats = {
     productCount: products.length,
     orderCount: orders.length,
-    revenue: (orders ?? []).reduce((sum, o) => sum + (o.total || 0), 0),
-    pending: (orders ?? []).filter((o) => o.status === "pending").length,
+    revenue: orders.reduce((sum, o) => sum + o.total, 0),
+    pending: orders.filter((o) => o.status === "pending").length,
   }
 
   const recentOrders = orders.slice(0, 5)

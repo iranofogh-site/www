@@ -1,14 +1,10 @@
 import { NextResponse } from "next/server"
 import { db } from "@/lib/db"
-import { requireAdminAuth } from "@/lib/admin-auth"
 
 export async function POST(
   request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  const adminAuth = requireAdminAuth(request, "orders.status")
-  if (adminAuth instanceof NextResponse) return adminAuth
-
   try {
     const { id } = await params
     const body = await request.json()

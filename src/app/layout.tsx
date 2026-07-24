@@ -29,7 +29,6 @@ export function WebSiteSchema() {
     url: SITE_URL,
     description: SITE_DESCRIPTION,
     inLanguage: "fa-IR",
-    image: `${SITE_URL}/logo.svg`,
     potentialAction: {
       "@type": "SearchAction",
       target: {
@@ -54,7 +53,7 @@ import { CookieConsent } from "@/components/cookie-consent"
 
 const SITE_URL = "https://iranofogh.site"
 const SITE_NAME = "ایران افق | Iran Ofogh"
-const SITE_DESCRIPTION = "مرجع تخصصی ویدئو پروژکتور در استان البرز | خرید ویدئو پروژکتور استوک و نو با گارانتی معتبر، دوربین مداربسته نظارتی و امنیتی، دوربین نظارتی اماکن ورزشی/آموزشی/اداری/صنعتی، برق خورشیدی و قطعات کامپیوتر با قیمت مناسب و ارسال سریع | متخصص در دوربین IP و انتقال تصویر آنلاین | فروش، نصب، راه‌اندازی و پشتیبانی حرفه‌ای"
+const SITE_DESCRIPTION = "فروشگاه اینترنتی ایران افق | فروش ویدئو پروژکتور اپسون و اپتوما، دوربین مداربسته داهوا و هایک ویژن، برق خورشیدی و قطعات کامپیوتر با گارانتی معتبر، نصب تخصصی و ارسال سریع به سراسر کشور"
 
 const baseStructuredData = {
   "@context": "https://schema.org",
@@ -97,61 +96,21 @@ const baseStructuredData = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} | فروشگاه تخصصی فناوری`,
+    default: `ایران افق | فروشگاه ویدئو پروژکتور و دوربین`,
     template: "%s | ایران افق",
   },
-  description:
-  "مرجع تخصصی ویدئو پروژکتور در استان البرز | خرید ویدئو پروژکتور استوک و نو با گارانتی معتبر، دوربین مداربسته نظارتی و امنیتی، دوربین نظارتی اماکن ورزشی/آموزشی/اداری/صنعتی، برق خورشیدی و قطعات کامپیوتر با بهترین قیمت | متخصص در دوربین IP و انتقال تصویر آنلاین | فروش، نصب، راه‌اندازی و پشتیبانی حرفه‌ای",
+  description: SITE_DESCRIPTION,
   keywords: [
-    "فروشگاه اینترنتی ایران افق",
-    "خرید ویدئو پروژکتور",
-    "ویدئو پروژکتور اپسون",
-    "ویدئو پروژکتور اپتوما",
-    "ویدئو پروژکتور استوک با گارانتی",
-    "دوربین نظارتی اماکن ورزشی",
-    "مرجع تخصصی ویدئو پروژکتور در استان البرز",
-    "ویدئو پروژکتور استوک و نو با گارانتی معتبر",
-    "دوربین مداربسته نظارتی و امنیتی",
-    "دوربین نظارتی اماکن ورزشی",
-    "دوربین نظارتی اماکن آموزشی",
-    "دوربین نظارتی اماکن اداری",
-    "دوربین نظارتی اماکن صنعتی",
-    "دوربین IP",
-    "انتقال تصویر آنلاین",
-    "نصب و راه‌اندازی ویدئو پروژکتور",
-    "پشتیبانی ویدئو پروژکتور",
-    "فروش تجهیزات امنیتی",
-    "خرید دوربین مداربسته",
-    "دوربین داهوا",
-    "دوربین هایک ویژن",
-    "ویدئو پروژکتور استوک و نو با گارانتی معتبر",
-    "دوربین مداربسته نظارتی و امنیتی",
-    "دوربین نظارتی اماکن ورزشی",
-    "دوربین نظارتی اماکن آموزشی",
-    "دوربین نظارتی اماکن اداری",
-    "دوربین نظارتی اماکن صنعتی",
-    "دوربین IP",
-    "انتقال تصویر آنلاین",
-    "برق خورشیدی",
-    "پنل خورشیدی",
-    "کیت برق خورشیدی",
-    "اینورتر خورشیدی",
-    "قطعات کامپیوتر",
-    "خرید مانیتور",
-    "پردازنده",
-    "گارانتی معتبر",
-    "ارسال سریع",
-    "پشتیبانی فنی",
-    "projector",
-    "video projector",
-    "cctv camera",
-    "solar panel",
-    "solar kit",
-    "pc components",
-    "epson projector",
-    "optoma projector",
-    "dahua camera",
-    "iran ofogh",
+    "ویدئو پروژکتور", "خرید ویدئو پروژکتور", "دوربین مداربسته",
+    "دوربین تحت شبکه", "برق خورشیدی", "پنل خورشیدی",
+    "قطعات کامپیوتر", "اپسون", "اپتوما", "داهوا",
+    "ایران افق", "نصب دوربین مداربسته", "کیت برق خورشیدی",
+    "اینورتر خورشیدی", "خرید مانیتور", "پردازنده",
+    "خرید دوربین مداربسته کرج", "فروشگاه برق خورشیدی کرج",
+    "projector", "video projector", "cctv camera",
+    "solar panel", "solar kit", "pc components",
+    "epson projector", "optoma projector", "dahua camera",
+    "iran ofogh", "online shopping iran",
   ],
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
@@ -165,9 +124,8 @@ export const metadata: Metadata = {
     apple: "/logo.svg",
   },
   openGraph: {
-    title: `${SITE_NAME} | فروشگاه تخصصی فناوری`,
-    description:
-      "ویدئو پروژکتور استوک و نو با گارانتی معتبر، دوربین مداربسته نظارتی و امنیتی، دوربین نظارتی اماکن ورزشی/آموزشی/اداری/صنعتی، برق خورشیدی و قطعات کامپیوتر | فروش، نصب، راه‌اندازی و پشتیبانی حرفه‌ای | متخصص در دوربین IP و انتقال تصویر آنلاین",
+    title: `${SITE_NAME} | فروشگاه ویدئو پروژکتور، دوربین مداربسته و قطعات تکنولوژی`,
+    description: SITE_DESCRIPTION,
     url: SITE_URL,
     siteName: SITE_NAME,
     type: "website",
@@ -185,9 +143,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@iranofogh",
     creator: "@iranofogh",
-    title: `${SITE_NAME} | فروشگاه تخصصی فناوری`,
-    description:
-      "ویدئو پروژکتور استوک و نو با گارانتی معتبر، دوربین مداربسته نظارتی و امنیتی، دوربین نظارتی اماکن ورزشی/آموزشی/اداری/صنعتی، برق خورشیدی و قطعات کامپیوتر | فروش، نصب، راه‌اندازی و پشتیبانی حرفه‌ای | متخصص در دوربین IP و انتقال تصویر آنلاین",
+    title: `${SITE_NAME} | فروشگاه فناوری`,
+    description: SITE_DESCRIPTION,
     images: [`${SITE_URL}/images/hero-projector.png`],
   },
   robots: {
@@ -200,24 +157,6 @@ export const metadata: Metadata = {
       "max-snippet": -1,
       "max-video-preview": -1,
     },
-  },
-  alternates: {
-    canonical: SITE_URL,
-    languages: {
-      "fa-IR": `${SITE_URL}/fa`,
-      "en-US": `${SITE_URL}/en`,
-    },
-  },
-  other: {
-    "geo.region": "IR-32",
-    "geo.placename": "کرج، البرز",
-    "language": "fa",
-    "revisit-after": "7 days",
-    author: SITE_NAME,
-    copyright: `© ${new Date().getFullYear()} ${SITE_NAME}`,
-    distribution: "global",
-    rating: "general",
-    "doc-type": "webpage",
   },
 }
 
@@ -255,9 +194,12 @@ export default function RootLayout({
            { name: "صفحه اصلی", href: "/" },
          ]}
        />
-        <link rel="preconnect" href="https://iranofogh.site" />
-        <link rel="dns-prefetch" href="https://iranofogh.site" />
-        <link rel="manifest" href="/manifest.json" />
+       <link rel="preconnect" href="https://iranofogh.site" />
+       <link rel="dns-prefetch" href="https://iranofogh.site" />
+       <link rel="preconnect" href="https://www.projectorpoint.co.uk" crossOrigin="anonymous" />
+       <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
+       <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
+       <link rel="manifest" href="/manifest.json" />
        <meta name="apple-mobile-web-app-capable" content="yes" />
        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
        <meta name="apple-mobile-web-app-title" content="ایران افق" />
